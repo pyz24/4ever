@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Follower Instagram — 4ever.ai.id</title>
+<meta name="description" content="Auto Follower Instagram — Follower Profile Rambut Ijo. Submit username IG kamu, antrean diproses pelan satu-satu oleh akun farm (maks 10 follow per username). Global, tanpa login.">
+<link rel="canonical" href="https://4ever.ai.id/auto-follower.html">
+<link rel="stylesheet" href="assets/theme-4ever.css">
+<style>
+  .af-wrap{max-width:760px;margin:0 auto;padding:120px 20px 40px}
+  .af-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lav)}
+  .af-wrap h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:12px 0 8px;text-transform:uppercase}
+  .af-wrap h1 span{color:var(--lav)}
+  .af-lead{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 28px}
+  .af-form{background:var(--card);border:1px solid var(--line);padding:20px;display:grid;gap:14px}
+  .af-form label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .af-form input,.af-form select{background:#0f0c1a;border:1px solid var(--line);color:var(--bone);font-family:var(--mono);font-size:15px;padding:12px 14px;width:100%;box-sizing:border-box;border-radius:0}
+  .af-form input:focus,.af-form select:focus{outline:1px solid var(--lav)}
+  .af-form .row2{display:grid;grid-template-columns:1fr 140px;gap:14px}
+  .af-btn{background:var(--lav);color:#0f0c1a;border:0;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;cursor:pointer;border-radius:0}
+  .af-btn:disabled{opacity:.5;cursor:wait}
+  .af-msg{font-family:var(--mono);font-size:13px;line-height:1.6;min-height:20px}
+  .af-msg.ok{color:var(--lav)}
+  .af-msg.err{color:#ff6b6b}
+  .af-note{border:1px dashed var(--line);padding:14px 16px;color:var(--muted);font-size:14px;line-height:1.7;margin:20px 0 36px}
+  .af-note b{color:var(--bone)}
+  .af-qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .af-qhead h2{font-size:20px;text-transform:uppercase;letter-spacing:.06em;margin:0}
+  .af-qhead span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  table.af-q{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  table.af-q th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  table.af-q td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.af-q td.num{font-family:var(--mono);color:var(--dim)}
+  table.af-q td.user{font-weight:700}
+  table.af-q td.prog{font-family:var(--mono);white-space:nowrap}
+  .st{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
+  .st.antre{color:var(--muted)}
+  .st.proses{color:var(--lav);border-color:var(--lav)}
+  .st.selesai{color:#7ddba3;border-color:#7ddba3}
+  .af-empty{color:var(--dim);padding:18px 8px;font-size:14px}
+  @media (max-width:560px){.af-form .row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4ever<span>.</span></a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="musik.html">Musik</a>
+    <a href="tools.html">Tools</a>
+    <a href="game-hub-afis-dita.html">Game</a>
+    <a href="tv-gratis.html">TV</a>
+  </nav>
+  <button class="sound-btn" id="soundBtn" type="button"><span class="dots">▮▮▮</span> <span id="soundLabel">Sound off</span></button>
+</div></div>
+
+<main class="af-wrap">
+  <p class="af-eyebrow">4ever · Auto Follower</p>
+  <h1>Auto Follower<br>Instagram<span>.</span></h1>
+  <p class="af-lead">Follower Profile Rambut Ijo. Masukkan username IG kamu, pilih berapa follow yang dimau (maks 10) — akun farm kami yang follow satu-satu.</p>
+
+  <form class="af-form" id="afForm">
+    <div>
+      <label for="afUser">Username Instagram</label>
+      <input id="afUser" type="text" placeholder="contoh: noorpyz (tanpa @)" autocomplete="off" maxlength="30" required>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="afTarget">Target follow</label>
+        <select id="afTarget">
+          <option value="1">1 follow</option>
+          <option value="2">2 follow</option>
+          <option value="3">3 follow</option>
+          <option value="4">4 follow</option>
+          <option value="5">5 follow</option>
+          <option value="6">6 follow</option>
+          <option value="7">7 follow</option>
+          <option value="8">8 follow</option>
+          <option value="9">9 follow</option>
+          <option value="10" selected>10 follow (maks)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="af-btn" id="afSubmit" type="submit" style="width:100%">Masuk Antrean →</button>
+      </div>
+    </div>
+    <p class="af-msg" id="afMsg" role="status"></p>
+  </form>
+
+  <p class="af-note"><b>Jujur dulu:</b> antrean diproses <b>pelan satu-satu</b> oleh akun farm — bukan instan. Satu username cuma bisa antre sekali sampai selesai, dan satu IP cuma bisa submit sekali tiap 10 menit. Global — siapa pun bisa submit, tanpa login.</p>
+
+  <div class="af-qhead">
+    <h2>Antrean</h2>
+    <span id="afUpdated">memuat…</span>
+  </div>
+  <table class="af-q">
+    <thead><tr><th>#</th><th>Username</th><th>Progres</th><th>Status</th></tr></thead>
+    <tbody id="afQueue"><tr><td colspan="4" class="af-empty">Memuat antrean…</td></tr></tbody>
+  </table>
+</main>
+
+<section class="wrap contact" id="kontak">
+  <p class="lbl intro">I&rsquo;m Afis dari Tegal</p>
+  <h2 class="giant">GILIRAN<br>KAMU<span class="lav">.</span></h2>
+  <p class="lead">Kolaborasi, proyek, atau sekadar say hi — frame berikutnya bisa jadi punya kamu.</p>
+  <div class="avail">
+    <span>Available for —</span>
+    <a class="pill-o" href="https://www.youtube.com/@noorpyz">Riset YouTube</a>
+  </div>
+  <a class="mail-big" href="mailto:noorpyz@gmail.com">noorpyz@gmail.com</a>
+  <div class="contact-links">
+    <a href="https://www.instagram.com/noorpyz">IG ↗ @noorpyz</a>
+    <a href="https://github.com/pyz24">GH ↗ pyz24</a>
+    <a href="mailto:noorpyz@gmail.com">@ ↗ Write an email</a>
+  </div>
+  <p class="giant halftone foot-mark">Noorpyz</p>
+  <p class="contact-tag">Kreator Konten &amp; Web / Human Taste ×<br>AI Speed</p>
+  <div class="foot-legal">
+    <p>© 2026 Muhammad Nur Afis Siswanto<br>DIBANGUN DENGAN 💜 · 4EVER.AI.ID<br>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p>
+    <p><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><br><br><a class="to-top" href="#top">BACK TO TOP ↑</a></p>
+  </div>
+</section>
+
+<script src="assets/theme-4ever.js"></script>
+<script>
+/* Auto Follower — API antrean.
+   API_BASE = route Cloudflare yang JALAN: live.netplix.my.id/igq
+   (workers.dev https://ig-follow-queue.instayul01.workers.dev subdomain-nya
+   masih nonaktif di akun ini — error 1042; kalau nanti diaktifkan dari
+   dashboard Cloudflare, API_BASE bisa diganti ke workers.dev.) */
+var API_BASE = 'https://live.netplix.my.id/igq';
+var ST_LABEL = { antre: 'ANTRE', proses: 'DIPROSES', selesai: 'SELESAI' };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+async function loadQueue() {
+  var tb = document.getElementById('afQueue');
+  var upd = document.getElementById('afUpdated');
+  try {
+    var r = await fetch(API_BASE + '/queue', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var d = await r.json();
+    var q = (d.queue || []).slice().sort(function (a, b) { return (a.created_at || 0) - (b.created_at || 0); });
+    if (!q.length) {
+      tb.innerHTML = '<tr><td colspan="4" class="af-empty">Antrean kosong — jadilah yang pertama.</td></tr>';
+    } else {
+      tb.innerHTML = q.map(function (e, i) {
+        var st = ST_LABEL[e.status] || (e.status || '').toUpperCase();
+        return '<tr><td class="num">' + (i + 1) + '</td>'
+          + '<td class="user">@' + esc(e.username) + '</td>'
+          + '<td class="prog">' + (e.done || 0) + ' / ' + e.target + '</td>'
+          + '<td><span class="st ' + esc(e.status || '') + '">' + esc(st) + '</span></td></tr>';
+      }).join('');
+    }
+    var t = new Date();
+    upd.textContent = 'diperbarui ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ':' + String(t.getSeconds()).padStart(2, '0') + ' WIB · refresh otomatis 30 dtk';
+  } catch (err) {
+    tb.innerHTML = '<tr><td colspan="4" class="af-empty">Antrean gagal dimuat — coba refresh halaman.</td></tr>';
+    upd.textContent = 'gagal memuat antrean';
+  }
+}
+
+document.getElementById('afForm').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  var msg = document.getElementById('afMsg');
+  var btn = document.getElementById('afSubmit');
+  var username = document.getElementById('afUser').value.trim().replace(/^@/, '');
+  var target = parseInt(document.getElementById('afTarget').value, 10);
+  msg.className = 'af-msg';
+  msg.textContent = '';
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(username)) {
+    msg.classList.add('err');
+    msg.textContent = 'Username IG tidak valid — 1–30 karakter: huruf, angka, titik, underscore, tanpa @.';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Mengirim…';
+  try {
+    var r = await fetch(API_BASE + '/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username, target: target })
+    });
+    var d = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    msg.classList.add('ok');
+    msg.textContent = '✓ @' + username + ' masuk antrean — target ' + target + ' follow. Diproses pelan satu-satu, pantau tabel di bawah.';
+    document.getElementById('afForm').reset();
+    document.getElementById('afTarget').value = '10';
+    loadQueue();
+  } catch (err) {
+    msg.classList.add('err');
+    msg.textContent = '✕ ' + (err.message || 'Gagal submit — coba lagi.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk Antrean →';
+  }
+});
+
+loadQueue();
+setInterval(loadQueue, 30000);
+</script>
+</body>
+</html>
