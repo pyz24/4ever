@@ -232,7 +232,8 @@
   .make-lbl { margin-top: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
   .make-list { margin-top: 18px; }
   .make-list div { font-size: clamp(34px, 7vw, 72px); font-weight: 800; text-transform: uppercase; line-height: 1.08; letter-spacing: -.01em; color: var(--dim); }
-  .make-list .hl-make { display: inline-block; color: var(--bone); border: 1px solid var(--lav); padding: 2px 16px; margin-top: 4px; }
+  .make-list .make-item { display: inline-block; padding: 2px 16px; margin-top: 4px; border: 1px solid transparent; transition: color .4s ease, border-color .4s ease; }
+  .make-list .make-item.hl-make { color: var(--bone); border-color: var(--lav); }
   .about-p { margin-top: 28px; font-size: clamp(17px, 2.4vw, 22px); color: var(--muted); max-width: 62ch; line-height: 1.75; }
   .about-p .pill { background: var(--bone); color: #0f0c1a; border-radius: 999px; padding: 2px 12px; font-weight: 600; white-space: nowrap; }
   .photo-card { position: relative; margin-top: 32px; border: 1px solid rgba(183,166,255,.55); }
@@ -411,9 +412,9 @@
 
     <p class="make-lbl">I MAKE —</p>
     <div class="make-list">
-      <div>Konten YouTube</div>
-      <div>Konten AI</div>
-      <div><span class="hl-make">SITUS WEB</span></div>
+      <div><span class="make-item">Konten YouTube</span></div>
+      <div><span class="make-item">Konten AI</span></div>
+      <div><span class="make-item hl-make">Situs Web</span></div>
     </div>
 
     <p class="about-p">Dunia belum pernah bergerak <span class="pill">secepat ini.</span> AI bisa membuat hampir apa saja dalam hitungan detik — tapi yang langka justru <span class="pill">bagian manusianya.</span> Itu yang saya bawa ke setiap karya: riset yang serius, eksekusi yang cepat, hasil yang personal. <span class="pill">Dua-duanya bisa.</span></p>
@@ -631,6 +632,23 @@
       name.textContent = labels[i][1];
     }
   }, 2600);
+})();
+
+// "I MAKE" di Tentang juga berputar: kotak pindah Konten YouTube / Konten AI / Situs Web
+(function () {
+  var items = document.querySelectorAll('.make-list .make-item');
+  if (!items.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var i = 2; // Situs Web aktif di awal
+  setTimeout(function () {
+    setInterval(function () {
+      if (document.hidden) return;
+      items[i].classList.remove('hl-make');
+      i = (i + 1) % items.length;
+      items[i].classList.add('hl-make');
+    }, 3100);
+  }, 1300);
 })();
 
 (function () {
