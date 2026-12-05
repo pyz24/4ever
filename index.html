@@ -204,10 +204,11 @@
 
   /* ---------- tombol lama (dipakai Dita) ---------- */
   .btn {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 15px;
-    border: 1px solid var(--line); background: transparent; color: var(--bone);
-    transition: background .2s ease, color .2s ease, transform .2s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 20px; border-radius: 0; font-family: var(--mono); font-weight: 400; font-size: 13px;
+    letter-spacing: .14em; text-transform: uppercase;
+    border: 1px solid var(--bone); background: transparent; color: var(--bone); cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, color .2s ease, transform .25s ease;
   }
   .btn:hover { transform: translateY(-2px); }
   .btn.primary { background: var(--lav); border-color: var(--lav); color: #0f0c1a; }
@@ -291,10 +292,10 @@
   /* ---------- dita ---------- */
   .dita { border-top: 1px solid var(--line); padding-bottom: 24px; }
   .dita h2 { font-size: clamp(44px, 8.5vw, 124px); }
-  .dita h2 .pink { color: #ff8fb8; }
+  .dita h2 .pink { color: var(--lav); }
   .dita p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; margin-top: 20px; }
   .dita p b { color: var(--bone); }
-  .love-days { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #ff8fb8; }
+  .love-days { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--lav); }
   .dita .ctas { margin-top: 20px; margin-bottom: 0; }
   .dita .ctas .btn { max-width: 100%; }
 
@@ -397,7 +398,7 @@
       <a class="btn-d fill" href="https://musik.4ever.ai.id">▶ Dengerin Musik</a>
     </div>
     <div class="hero-bar">
-      <div class="row"><span id="heroTimer">00:00:00:00</span><span><b id="heroSvcNum">01 / 09</b> — <span id="heroSvcName">Musik</span></span></div>
+      <div class="row"><span id="heroTimer">00:00:00:00</span><span><b id="heroSvcNum">01 / 08</b> — <span id="heroSvcName">Musik</span></span></div>
       <div class="progress"><i id="heroProgress"></i></div>
     </div>
   </div>
@@ -464,10 +465,6 @@
       </a>
       <a href="https://4ever.ai.id/tv-gratis.html">
         <div><h3>TV Gratis</h3><p>Live TV Indonesia resmi: Kompas, Metro, tvOne, Indosiar, SCTV, RCTI+, Trans7 — satu halaman.</p><span class="tag-old">situs lama</span></div>
-        <span class="arr">→</span>
-      </a>
-      <a href="https://4ever.ai.id/token-muse-ai.html">
-        <div><h3>Token Muse AI</h3><p>Token AI mulai Rp4.000 — paket 1B, 5B, 15B, 31B. Pesan langsung lewat WhatsApp.</p><span class="tag-old">situs lama</span></div>
         <span class="arr">→</span>
       </a>
       <a href="https://4ever.ai.id/ai-chat.html">
@@ -751,7 +748,7 @@
   if (!items.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
-  var labels = [['01 / 09', 'Musik'], ['02 / 09', 'Video AI'], ['03 / 09', 'Tools Gratis']];
+  var labels = [['01 / 08', 'Musik'], ['02 / 08', 'Video AI'], ['03 / 08', 'Tools Gratis']];
   var i = 0;
   setInterval(function () {
     if (document.hidden) return;
