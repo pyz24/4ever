@@ -1,0 +1,235 @@
+/* 4ever.ai.id — tema baru (gelap navy + lavender), dipakai semua halaman.
+   Dimuat PALING AKHIR di tiap halaman supaya menang lawan style inline,
+   assets/site.css, assets/site-demo.css, dan assets/musik-demo.css.
+   Hanya tampilan — tidak ada selector yang dipakai logika game/tools/player. */
+
+/* ---------- token tema homepage ---------- */
+:root {
+  --bg: #0f0c1a; --bone: #f2f0ea; --lav: #b7a6ff; --muted: #9c9ca6; --dim: #6e6e78;
+  --deep: #1b1440; --card: #17122b; --line: rgba(242,240,234,.14);
+  --mono: ui-monospace, 'Courier New', monospace;
+  --sans: system-ui, 'Segoe UI', sans-serif;
+  /* token tema editorial lama (site-demo.css) -> tema baru */
+  --ed-bg: #0f0c1a; --ed-ink: #f2f0ea; --ed-mute: #9c9ca6; --ed-rule: rgba(242,240,234,.14);
+  --ed-card: #17122b; --ed-blue: #b7a6ff;
+  --ed-sans: system-ui, 'Segoe UI', sans-serif;
+  --ed-mono: ui-monospace, 'Courier New', monospace;
+  /* token site.css lama -> tema baru */
+  --fx-red: #b7a6ff; --fx-red-dk: #8f7ff0; --fx-yellow: #b7a6ff; --fx-green: #b7a6ff; --fx-green-dk: #8f7ff0;
+  --fx-ink: #f2f0ea; --fx-muted: #9c9ca6; --fx-line: rgba(242,240,234,.14); --fx-radius: 0; --fx-shadow: none;
+  /* token player musik (musik.html / musik-yt.html) -> tema baru */
+  --panel: #17122b; --panel2: #241d3d; --txt: #f2f0ea; --sub: #9c9ca6;
+  --green: #b7a6ff; --red: #b7a6ff; --yellow: #b7a6ff; --dyn: #0f0c1a;
+  /* token game ular tangga */
+  --gold: #b7a6ff; --blue: #7aa2ff; --pink: #ff8fb8;
+}
+
+html { scroll-padding-top: 76px; }
+body { background: #0f0c1a !important; color: #f2f0ea !important; }
+::selection { background: rgba(183,166,255,.35) !important; color: inherit; }
+:focus-visible { outline: 2px solid var(--lav) !important; outline-offset: 2px; }
+
+/* ---------- teks dasar ---------- */
+h1, h2, h3 { color: var(--bone) !important; }
+a { color: var(--lav); }
+a:hover { color: #d6ccff; }
+p, li, td { color: var(--bone); }
+b, strong { color: var(--bone) !important; }
+.sub, .tagline, .desc, .hint, .meta, .row-label { color: var(--muted) !important; }
+.wrap > p.sub { color: var(--muted) !important; }
+.down { color: #ff6b6b !important; }
+.err { color: #ff6b6b !important; }
+
+/* ---------- header (topbar lama -> gaya homepage) ---------- */
+.topbar { background: #0f0c1a !important; border-bottom: 1px solid var(--line) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.topbar::after { display: none !important; }
+.topbar-in { max-width: none !important; padding: 14px 24px !important; gap: 20px !important; }
+.tb-logo {
+  color: var(--bone) !important; background: none !important; -webkit-text-fill-color: var(--bone) !important;
+  font-family: var(--sans) !important; font-weight: 800 !important; font-size: 20px !important;
+  letter-spacing: -.01em !important; text-transform: uppercase !important;
+}
+.tb-logo span { color: var(--lav) !important; }
+.tb-logo::after { display: none !important; }
+.topbar nav a {
+  color: var(--muted) !important; font-family: var(--mono) !important; font-weight: 400 !important;
+  font-size: 11px !important; letter-spacing: .12em !important; text-transform: uppercase !important;
+}
+.topbar nav a:hover { color: var(--bone) !important; }
+.topbar nav a.on { color: var(--lav) !important; }
+.topbar nav a.on::after { background: var(--lav) !important; height: 1px !important; border-radius: 0 !important; }
+.sound-btn {
+  background: none; border: none; cursor: pointer; color: #fff; flex: none;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px; padding: 6px 0;
+}
+.sound-btn .dots { letter-spacing: .1em; }
+.sound-btn.on { color: var(--lav); }
+.sound-btn.on .dots { animation: eqPulse 1s ease-in-out infinite; }
+@keyframes eqPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* ---------- strip jam + cuaca ---------- */
+.ed-strip { background: #17122b !important; color: var(--bone) !important; border-bottom: 1px solid var(--line) !important; }
+.ed-strip [data-wx] { color: var(--muted) !important; }
+
+/* ---------- tombol & kartu: kotak, mono, uppercase ---------- */
+.btn, .btn-gold {
+  background: var(--lav) !important; color: #0f0c1a !important; border: 1px solid var(--lav) !important;
+  border-radius: 0 !important; box-shadow: none !important; filter: none !important;
+  font-family: var(--mono) !important; font-size: 13px !important; font-weight: 400 !important;
+  letter-spacing: .14em !important; text-transform: uppercase !important;
+}
+.btn:hover, .btn-gold:hover { background: #c9bcff !important; color: #0f0c1a !important; }
+.btn.ghost {
+  background: transparent !important; color: var(--bone) !important; border: 1px solid var(--bone) !important;
+  box-shadow: none !important;
+}
+.btn-gelap {
+  background: #2a2f4a !important; color: #fff !important; border-radius: 0 !important;
+  font-family: var(--mono) !important; font-size: 13px !important; letter-spacing: .14em !important; text-transform: uppercase !important;
+}
+.mini-btn {
+  border: 1px solid var(--lav) !important; color: var(--lav) !important; background: transparent !important;
+  border-radius: 0 !important;
+}
+.back { color: var(--lav) !important; }
+#ditaOpen { background: var(--lav) !important; color: #0f0c1a !important; border-radius: 0 !important; }
+#ditaBack { border-radius: 0 !important; border-color: var(--bone) !important; color: var(--bone) !important; }
+
+.box, .card, .tool, .item, .note, .disc, .snap, .callout, .fancy-row, .out, .mail-row, .inbox-item, .pbox, .fx-about {
+  background: var(--card) !important; border-color: var(--line) !important; color: var(--bone) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+.fx-about h2, .fx-about h3 { color: var(--bone) !important; }
+.fx-about a { color: var(--lav) !important; }
+.fx-about .fx-accent { background: var(--lav) !important; }
+.box p, .card p, .item p, .tool .d { color: var(--muted) !important; }
+.tool h2::after { color: var(--lav) !important; }
+.tool::before { background: var(--lav) !important; }
+.fear { background: var(--lav) !important; color: #0f0c1a !important; }
+
+/* ---------- input ---------- */
+input, select, textarea, .field {
+  background: #17122b !important; color: var(--bone) !important;
+  border: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+input::placeholder, textarea::placeholder { color: var(--dim) !important; }
+input:focus, select:focus, textarea:focus, .field:focus { border-color: var(--lav) !important; outline: none !important; }
+pre.mail-body { background: #17122b !important; border-color: var(--line) !important; color: var(--bone) !important; }
+.mail-row .addr, .inbox-item .sj { color: var(--bone) !important; }
+.inbox-item .fm, .inbox-item .tm { color: var(--muted) !important; }
+#aliasSection .row { background: var(--card) !important; border-color: var(--line) !important; }
+#aliasSection .row .ft { color: var(--bone) !important; }
+#aliasSection .chip { background: var(--card) !important; border-color: var(--line) !important; color: var(--bone) !important; border-radius: 0 !important; }
+#aliasSection .chip.on { background: var(--lav) !important; border-color: var(--lav) !important; color: #0f0c1a !important; }
+#aliasSection .note b { color: #ff6b6b !important; }
+label.lbl { color: var(--muted) !important; }
+
+/* ---------- stat & skor ---------- */
+.stat { background: var(--card) !important; border-color: var(--line) !important; border-radius: 0 !important; color: var(--bone) !important; }
+.stat b, .skor, .kode, .soal-no, .skor-besar, .pl .skor, .big-count { color: var(--lav) !important; }
+tr.next-row td { color: var(--lav) !important; }
+table.jadwal td { color: var(--bone) !important; border-bottom-color: var(--line) !important; }
+.wx-day { color: var(--bone) !important; border-bottom-color: var(--line) !important; }
+
+/* ---------- tombol kecil game: kotak ---------- */
+.dpad button, .kontrol button, .lvl button, .mode button, .filter button, .pilih button, .opt button, .catchips a, .chips a, .pages a, .pages span.cur {
+  border-radius: 0 !important;
+}
+.dpad button, .kontrol button {
+  background: var(--card) !important; border-color: var(--line) !important; color: var(--bone) !important;
+}
+.lvl button.on, .mode button.on, .filter button.on, .pilih button.on, .catchips a.on, .chips a.on, .pages span.cur, .pages a:hover, .chips a:hover, .catchips a:hover {
+  background: var(--lav) !important; color: #0f0c1a !important; border-color: var(--lav) !important;
+}
+.pilihan button { background: var(--card) !important; border-color: var(--line) !important; border-radius: 0 !important; }
+.pl.aktif img, .pl.aktif .avatar { border-color: var(--lav) !important; box-shadow: 0 0 14px rgba(183,166,255,.35) !important; }
+#ctrl button { border-radius: 0 !important; }
+#ctrl button.nitro { background: var(--lav) !important; color: #0f0c1a !important; }
+.cell.menang { background: rgba(183,166,255,.15) !important; border-color: var(--lav) !important; }
+.cell.finish { background: #241d3d !important; color: var(--lav) !important; }
+.vs { color: var(--lav) !important; }
+#hud .bar { background: #241d3d !important; }
+#hud .crash { color: #ff6b6b !important; }
+
+/* ---------- hub game berdua ---------- */
+.banner { background: linear-gradient(180deg, #1b1440, #0f0c1a) !important; }
+.banner .hero-ico { background: linear-gradient(135deg, #b7a6ff, #8f7ff0) !important; border-color: var(--lav) !important; box-shadow: 0 0 30px rgba(183,166,255,.25) !important; }
+.banner img { border-color: var(--lav) !important; }
+.banner .names span { background: var(--card) !important; color: var(--bone) !important; }
+.banner .names img { border-color: var(--lav) !important; }
+.info code { background: #241d3d !important; color: var(--lav) !important; }
+.info b { color: var(--bone) !important; }
+
+/* ---------- TV gratis ---------- */
+.grup h2 { color: var(--lav) !important; }
+.ch { background: var(--card) !important; border-color: var(--line) !important; color: var(--bone) !important; box-shadow: none !important; }
+.ch.aktif { background: rgba(183,166,255,.15) !important; border-color: var(--lav) !important; color: var(--bone) !important; }
+.ch .panah { color: var(--lav) !important; }
+#sedang { color: var(--lav) !important; }
+.catatan { background: var(--card) !important; border-color: var(--line) !important; color: var(--muted) !important; }
+.kembali { color: var(--lav) !important; }
+#suara { background: var(--lav) !important; color: #0f0c1a !important; }
+.tv-layer .utama { background: var(--lav) !important; color: #0f0c1a !important; }
+header h1 .gold { color: var(--lav) !important; }
+#jam { color: var(--muted) !important; }
+
+/* ---------- game lainnya ---------- */
+.gl-filter button.on { background: var(--lav) !important; color: #0f0c1a !important; border-color: var(--lav) !important; }
+.gl-play { background: var(--lav) !important; color: #0f0c1a !important; border-color: var(--lav) !important; }
+.gl-play:hover { background: transparent !important; color: var(--bone) !important; }
+.gl-card p { color: var(--muted) !important; }
+.gl-thumb { background: #17122b !important; }
+
+/* ---------- musik ---------- */
+.modepill.on, .wrap .modepill.on { background: var(--lav) !important; color: #0f0c1a !important; }
+.search button { background: var(--lav) !important; color: #0f0c1a !important; }
+.search { background: #17122b !important; border-color: var(--line) !important; box-shadow: none !important; }
+.search input { color: var(--bone) !important; }
+.row.playing { background: rgba(183,166,255,.12) !important; }
+.kat-info { color: var(--lav) !important; }
+.kat-info.warn { color: #ff6b6b !important; }
+.morebtn { background: transparent !important; border: 1px solid var(--bone) !important; color: var(--bone) !important; }
+.list { background: var(--card) !important; border-color: var(--line) !important; box-shadow: none !important; }
+.list.on { border-color: var(--lav) !important; }
+.fullScreenLyricsBtn { background: var(--lav) !important; color: #0f0c1a !important; }
+.dtpill { background: transparent !important; border: 1px solid var(--line) !important; color: var(--bone) !important; }
+.dtpill b { color: var(--lav) !important; }
+
+/* ---------- footer (sama dengan homepage) ---------- */
+.giant { font-weight: 800; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; }
+.sq { display: inline-block; width: .14em; height: .14em; background: var(--lav); margin-left: .08em; }
+.halftone {
+  background-image: radial-gradient(rgba(242,240,234,.85) 1.2px, transparent 1.3px);
+  background-size: 7px 7px;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.mono { font-family: var(--mono); }
+.lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.contact { padding-top: 24px; padding-bottom: 24px; border-top: 1px solid var(--line); }
+.contact > * { max-width: 100%; }
+.contact .intro { margin-bottom: 18px; color: var(--muted); }
+.contact h2 { font-size: clamp(52px, 11vw, 150px); }
+.contact h2 .lav { color: var(--lav); }
+.contact .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 22px); max-width: 56ch; margin-top: 20px; }
+.avail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.avail .pill-o { border: 1px solid rgba(242,240,234,.45); border-radius: 999px; padding: 10px 22px; color: var(--bone); min-width: 182px; text-align: center; }
+.avail .pill-o:hover { border-color: var(--lav); color: var(--lav); }
+.mail-big {
+  display: block; margin-top: 28px; font-size: clamp(18px, 6vw, 92px); font-weight: 800;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: 1.05;
+  max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+}
+.mail-big:hover { color: var(--lav); }
+.contact-links { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.contact-links a { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); width: fit-content; max-width: 100%; overflow-wrap: anywhere; transition: color .2s ease, transform .25s ease; }
+.contact-links a:hover { transform: translateX(6px); color: var(--lav); }
+.foot-mark { font-size: clamp(40px, 15vw, 150px); overflow-wrap: anywhere; line-height: 1; text-align: center; user-select: none; margin-top: 32px; }
+.contact-tag { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 20px; line-height: 2; }
+.foot-legal { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot-legal p { overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--dim); max-width: 70ch; line-height: 1.8; }
+.foot-legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.to-top { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.to-top:hover { color: var(--lav); }
+/* player tetap (musik) menutupi bawah halaman — beri ruang di footer */
+body:has(#fixedFooter) section.contact { padding-bottom: 190px; }

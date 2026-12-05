@@ -32,11 +32,4 @@
   addEventListener('load', snap);
   addEventListener('resize', snap);
 })();
-// pengunjung unik live di footer
-(function () {
-  if (document.querySelector('script[src$="visitor-counter.js"]')) return;
-  var s = document.createElement('script');
-  s.src = '/assets/visitor-counter.js';
-  s.defer = true;
-  document.head.appendChild(s);
-})();
+// (pengunjung unik live di footer DINONAKTIFKAN 6 Des 2026: file /assets/visitor-counter.js tidak pernah ada — tidak di backup, 404 di live — inject-nya dihapus supaya tidak 404 di console)
