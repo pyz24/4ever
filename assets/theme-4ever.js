@@ -195,3 +195,16 @@
     }, 350);
   }, 2400);
 })();
+
+// Reveal saat scroll — salinan dari index.html (tanpa parallax hero, karena
+// .silhouette/.hero-name hanya ada di homepage; menyalin parallax-nya akan
+// throw di halaman lain). Aturan CSS-nya ada di theme-4ever.css (.js .reveal).
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();

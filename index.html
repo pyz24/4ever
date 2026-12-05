@@ -788,8 +788,14 @@
 })();
 
 (function () {
-  var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
-  document.getElementById('builtTime').textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
+  var el = document.getElementById('builtTime');
+  if (!el) return;
+  function tick() {
+    var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+    el.textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
+  }
+  tick();
+  setInterval(tick, 30000);
 })();
 
 // Penghitung hari bersama Afis & Dita (sejak 28 Maret 2026)

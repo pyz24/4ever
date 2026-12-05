@@ -265,3 +265,180 @@ nav.hp-nav .brand span { color: var(--lav); }
 .menu-overlay a.mlink:hover { color: var(--lav); }
 .menu-overlay .mlinks-foot { margin-top: auto; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 20px; flex-wrap: wrap; }
 .menu-overlay .mlinks-foot a { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- footer #kontak: salinan literal dari inline <style> index.html ----------
+   Kenapa blok ini ada: site-demo.css memakai !important pada .wrap (max-width
+   760px + text-align left), .wrap > h2 (font-size 24px + border-top + margin)
+   dan h2 (font-weight 500), sehingga footer di halaman musik/musik-yt/tools/
+   tv-gratis/artikel/game-lainnya/kebijakan/syarat render KECIL (24px, weight
+   500, ada garis atas, pill kotak) padahal homepage 52px/800. Selain itu .wrap
+   tiap halaman punya padding berbeda (0 / 18.63px) dan body margin/padding
+   berbeda (0 / 8px / 16px), sehingga posisi-x konten footer juga beda-beda.
+   Blok ini menegaskan ulang SEMUA properti footer homepage dengan selektor
+   #kontak (ID mengalahkan .wrap, !important mengalahkan !important site-demo)
+   dan membuat section full-bleed (width 100vw + margin calc(50% - 50vw), pola
+   yang sama dipakai footer.ed-foot) supaya section mulai di x=0 di semua
+   halaman walau ancestor-nya beda (body padding 16px di musik, DIV.wrap di
+   tools, body margin 8px di auto-follower/multi-muse). Index.html sendiri
+   TIDAK memuat file ini, jadi aturan di sini tidak mengubah homepage.
+   Terukur Playwright 414px (computed-before.json): index h2 = 52px/800/start,
+   margin 0, border 0; musik/tools/tv = 24px/500/left, margin 48/16, border 1px.
+   Nilai di bawah dicopy mentah dari index.html baris 30-32, 39, 302-330. */
+#kontak {
+  box-sizing: border-box !important;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 24px var(--pad) 24px !important;
+  border-top: 1px solid var(--line) !important;
+  text-align: start !important;
+}
+#kontak, #kontak * { box-sizing: border-box !important; }
+#kontak > * { max-width: 100% !important; }
+#kontak p, #kontak h2 { margin: 0 !important; padding: 0 !important; }
+#kontak .intro { margin-bottom: 18px !important; color: var(--muted) !important; }
+#kontak h2 {
+  font-size: clamp(52px, 11vw, 150px) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  line-height: .92 !important;
+  letter-spacing: -.01em !important;
+  color: var(--bone) !important;
+  text-align: start !important;
+  margin: 0 !important;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  overflow-wrap: break-word !important;
+}
+#kontak h2 .lav { color: var(--lav) !important; }
+/* site-demo.css memberi nomor seksi "01 —" lewat .wrap > h2::before (display
+   block + margin-bottom 10px): label itu BUKAN cache HP, melainkan aturan
+   file yang masih hidup — dan ia menambah tinggi h2 jadi 116px (vs 96px di
+   homepage). Aturan ini hanya dimatikan untuk h2 footer; h2 konten lain
+   (judul seksi bernomor di musik/tools/dll) tetap dapat nomornya. */
+#kontak h2::before { content: none !important; display: none !important; }
+#kontak .lead {
+  color: var(--muted) !important;
+  font-size: clamp(17px, 2.2vw, 22px) !important;
+  max-width: 56ch !important;
+  margin: 20px 0 0 !important;
+  text-align: start !important;
+}
+#kontak .avail {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+  margin: 24px 0 0 !important;
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  text-align: start !important;
+}
+#kontak .avail .pill-o {
+  border: 1px solid rgba(242,240,234,.45) !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  color: var(--bone) !important;
+  min-width: 182px !important;
+  text-align: center !important;
+}
+#kontak .avail .pill-o:hover { border-color: var(--lav) !important; color: var(--lav) !important; }
+#kontak #availTxt { display: inline-block !important; transition: opacity .35s ease, transform .35s ease !important; }
+#kontak #availTxt.swap { opacity: 0 !important; transform: translateY(6px) !important; }
+#kontak .mail-big {
+  display: block !important;
+  margin: 28px 0 0 !important;
+  font-size: clamp(18px, 6vw, 92px) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.05 !important;
+  color: var(--bone) !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  text-align: start !important;
+  text-decoration: none !important;
+}
+#kontak .mail-big:hover { color: var(--lav) !important; }
+#kontak .contact-links {
+  margin: 28px 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+#kontak .contact-links a {
+  font-family: var(--mono) !important;
+  font-size: 13px !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  transition: color .2s ease, transform .25s ease !important;
+  text-align: start !important;
+  text-decoration: none !important;
+}
+#kontak .contact-links a:hover { transform: translateX(6px) !important; color: var(--lav) !important; }
+#kontak .foot-mark {
+  font-size: clamp(40px, 15vw, 150px) !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  user-select: none !important;
+  margin: 32px 0 0 !important;
+}
+#kontak .contact-tag {
+  text-align: center !important;
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 20px 0 0 !important;
+  line-height: 2 !important;
+}
+#kontak .foot-legal {
+  margin: 28px 0 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+#kontak .foot-legal p {
+  overflow-wrap: anywhere !important;
+  font-family: var(--mono) !important;
+  font-size: 11.5px !important;
+  letter-spacing: .08em !important;
+  color: var(--dim) !important;
+  max-width: 70ch !important;
+  line-height: 1.8 !important;
+  text-align: start !important;
+}
+#kontak .foot-legal a { color: var(--muted) !important; text-decoration: none !important; }
+#kontak .to-top {
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  text-decoration: none !important;
+}
+#kontak .to-top:hover { color: var(--lav) !important; }
+/* Reveal saat scroll — salinan dari index.html (baris 332-333, 338). */
+.js .reveal { opacity: 0; translate: 0 36px; transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.1,1); }
+.js .reveal.in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; translate: none; }
+}
+/* Player tetap di musik.html menutupi bawah halaman — pertahankan clearance
+   64px yang berlaku saat ini (sama dengan padding-bottom efektif sebelum
+   perbaikan; bar player #fixedFooter tingginya ~59px). Tanpa ini, teks legal
+   akan tertutup bar player. Hanya berlaku di halaman yang punya #fixedFooter
+   (musik.html). */
+body:has(#fixedFooter) #kontak { padding-bottom: 64px !important; }
