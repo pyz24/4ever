@@ -176,10 +176,10 @@
   .hero-name h1 { font-size: clamp(48px, 15vw, 230px); line-height: .88; margin-top: 2px; overflow-wrap: anywhere; }
   @media (min-width: 768px) { .hero-name { bottom: 2%; } }
 
-  .hero-lower { position: relative; z-index: 4; padding: 28px 0 32px; }
+  .hero-lower { position: relative; z-index: 4; padding: 20px 0 24px; }
   .tagline { font-size: clamp(17px, 2.2vw, 22px); color: var(--muted); max-width: 560px; }
   .tagline b { color: var(--bone); font-weight: 600; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
   .btn-d {
     flex: 1 1 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     padding: 18px 20px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
@@ -190,7 +190,7 @@
   .btn-d:active { transform: translateY(0) scale(.98); }
   .btn-d.fill { background: #241d3d; border-color: #241d3d; }
   .btn-d.fill:hover { background: #2e2450; border-color: var(--lav); color: var(--bone); }
-  .hero-bar { margin-top: 32px; }
+  .hero-bar { margin-top: 20px; }
   .hero-bar .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
   .hero-bar .row b { color: var(--bone); font-weight: 400; }
   .progress { margin-top: 12px; height: 3px; background: rgba(242,240,234,.15); }
@@ -210,16 +210,16 @@
   .btn.ghost:hover { background: rgba(242,240,234,.08); }
 
   /* ---------- sections ---------- */
-  section { padding-top: 96px; padding-bottom: 96px; }
+  section { padding-top: 48px; padding-bottom: 48px; }
   .sec-head h2, .dita h2, .contact h2, .about-big { overflow-wrap: break-word; }
-  .sec-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 40px; }
+  .sec-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 24px; }
   .sec-head h2 { font-size: clamp(44px, 8.5vw, 124px); }
   .sec-head .lbl { max-width: 300px; line-height: 1.7; text-align: left; }
   @media (min-width: 768px) { .sec-head .lbl { text-align: right; } }
 
   /* ---------- tentang afis (gaya pyz24.github.io) ---------- */
-  .about-n { padding-top: 96px; padding-bottom: 96px; border-top: 1px solid var(--line); }
-  .n-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+  .about-n { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--line); }
+  .n-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
   .n-bar .nmark { font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
   .n-bar .ig-btn {
     font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
@@ -227,13 +227,13 @@
   }
   .n-bar .ig-btn:hover { border-color: var(--lav); color: var(--lav); }
   .about-big { font-size: clamp(30px, 6.4vw, 64px); font-weight: 700; line-height: 1.14; letter-spacing: -.01em; max-width: 22ch; }
-  .make-lbl { margin-top: 44px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .make-lbl { margin-top: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
   .make-list { margin-top: 18px; }
   .make-list div { font-size: clamp(34px, 7vw, 72px); font-weight: 800; text-transform: uppercase; line-height: 1.08; letter-spacing: -.01em; color: var(--dim); }
   .make-list .hl-make { display: inline-block; color: var(--bone); border: 1px solid var(--lav); padding: 2px 16px; margin-top: 4px; }
-  .about-p { margin-top: 44px; font-size: clamp(17px, 2.4vw, 22px); color: var(--muted); max-width: 62ch; line-height: 1.75; }
+  .about-p { margin-top: 28px; font-size: clamp(17px, 2.4vw, 22px); color: var(--muted); max-width: 62ch; line-height: 1.75; }
   .about-p .pill { background: var(--bone); color: #0f0c1a; border-radius: 999px; padding: 2px 12px; font-weight: 600; white-space: nowrap; }
-  .photo-card { position: relative; margin-top: 56px; border: 1px solid rgba(183,166,255,.55); }
+  .photo-card { position: relative; margin-top: 32px; border: 1px solid rgba(183,166,255,.55); }
   .photo-card img { display: block; width: 100%; max-height: 520px; object-fit: cover; }
   .photo-tag {
     position: absolute; top: -24px; right: 16px; background: var(--bg);
@@ -241,8 +241,8 @@
     font-weight: 800; font-size: 15px; line-height: 1.15; text-align: center;
   }
   .photo-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 4px 0; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .fokus { margin-top: 44px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
-  .about-social { margin-top: 40px; border-top: 1px solid var(--line); }
+  .fokus { margin-top: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
+  .about-social { margin-top: 24px; border-top: 1px solid var(--line); }
   .about-social a {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     padding: 18px 4px; border-bottom: 1px solid var(--line);
@@ -256,7 +256,7 @@
   .rows { border-top: 1px solid var(--line); counter-reset: row; }
   .rows a {
     display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center;
-    padding: 26px 4px; border-bottom: 1px solid var(--line);
+    padding: 20px 4px; border-bottom: 1px solid var(--line);
     transition: padding .25s ease, background .25s ease;
   }
   .rows a:hover { padding-left: 16px; background: rgba(183, 166, 255, .05); }
@@ -283,38 +283,40 @@
   .note b { color: var(--bone); }
 
   /* ---------- dita ---------- */
-  .dita { border-top: 1px solid var(--line); padding-bottom: 56px; }
+  .dita { border-top: 1px solid var(--line); padding-bottom: 32px; }
   .dita h2 { font-size: clamp(44px, 8.5vw, 124px); }
   .dita h2 .pink { color: #ff8fb8; }
-  .dita p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; margin-top: 28px; }
+  .dita p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; margin-top: 20px; }
   .dita p b { color: var(--bone); }
   .love-days { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #ff8fb8; }
-  .dita .ctas { margin-top: 28px; margin-bottom: 0; }
+  .dita .ctas { margin-top: 20px; margin-bottom: 0; }
   .dita .ctas .btn { max-width: 100%; }
 
   /* ---------- kontak bawah (gaya pyz24.github.io) ---------- */
-  .contact { padding-top: 64px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+  .contact { padding-top: 32px; padding-bottom: 32px; border-top: 1px solid var(--line); }
   .contact > * { max-width: 100%; }
   .contact .intro { margin-bottom: 18px; color: var(--muted); }
   .contact h2 { font-size: clamp(52px, 11vw, 150px); }
   .contact h2 .lav { color: var(--lav); }
-  .contact .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 22px); max-width: 56ch; margin-top: 28px; }
-  .avail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 36px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  .avail .pill-o { border: 1px solid rgba(242,240,234,.45); border-radius: 999px; padding: 10px 22px; color: var(--bone); }
+  .contact .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 22px); max-width: 56ch; margin-top: 20px; }
+  .avail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .avail .pill-o { border: 1px solid rgba(242,240,234,.45); border-radius: 999px; padding: 10px 22px; color: var(--bone); min-width: 182px; text-align: center; }
+  #availTxt { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+  #availTxt.swap { opacity: 0; transform: translateY(6px); }
   .avail .pill-o:hover { border-color: var(--lav); color: var(--lav); }
   .mail-big {
-    display: block; margin-top: 44px; font-size: clamp(18px, 6vw, 92px); font-weight: 800;
+    display: block; margin-top: 28px; font-size: clamp(18px, 6vw, 92px); font-weight: 800;
     text-transform: uppercase; letter-spacing: -.02em; line-height: 1.05;
     max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
   }
   .mail-big:hover { color: var(--lav); }
-  .contact-links { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .contact-links { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
   .contact-links a { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); width: fit-content; max-width: 100%; overflow-wrap: anywhere; transition: color .2s ease, transform .25s ease; }
   .contact-links a:hover { transform: translateX(6px); }
   .contact-links a:hover { color: var(--lav); }
-  .foot-mark { font-size: clamp(40px, 15vw, 150px); overflow-wrap: anywhere; line-height: 1; text-align: center; user-select: none; margin-top: 72px; }
-  .contact-tag { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 28px; line-height: 2; }
-  .foot-legal { margin-top: 48px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .foot-mark { font-size: clamp(40px, 15vw, 150px); overflow-wrap: anywhere; line-height: 1; text-align: center; user-select: none; margin-top: 40px; }
+  .contact-tag { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 20px; line-height: 2; }
+  .foot-legal { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .foot-legal p { overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--dim); max-width: 70ch; line-height: 1.8; }
   .foot-legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .to-top { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -499,7 +501,7 @@
 
   <div class="avail">
     <span>Available for —</span>
-    <a class="pill-o" href="https://www.youtube.com/@noorpyz">Riset YouTube</a>
+    <a class="pill-o" id="availPill" href="https://www.youtube.com/@noorpyz"><span id="availTxt">Riset YouTube</span></a>
   </div>
 
   <a class="mail-big" href="mailto:noorpyz@gmail.com">noorpyz@gmail.com</a>
@@ -579,6 +581,34 @@
 })();
 
 // Jam "Dibangun dengan" (WIB, HH:MM)
+// Teks pill "Available for" berputar: YouTube, Video AI, Musik, dst.
+(function () {
+  var pill = document.getElementById('availPill');
+  var txt = document.getElementById('availTxt');
+  if (!pill || !txt) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var items = [
+    ['Riset YouTube', 'https://www.youtube.com/@noorpyz'],
+    ['Video AI', '#layanan'],
+    ['Musik Gratis', '#layanan'],
+    ['Tools Gratis', '#layanan'],
+    ['Situs Web', '#layanan'],
+    ['Chat Grup Muse', '#layanan']
+  ];
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    txt.classList.add('swap');
+    setTimeout(function () {
+      i = (i + 1) % items.length;
+      txt.textContent = items[i][0];
+      pill.setAttribute('href', items[i][1]);
+      txt.classList.remove('swap');
+    }, 350);
+  }, 2400);
+})();
+
 (function () {
   var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
   document.getElementById('builtTime').textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
