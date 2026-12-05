@@ -233,3 +233,27 @@ header h1 .gold { color: var(--lav) !important; }
 .to-top:hover { color: var(--lav); }
 /* player tetap (musik) menutupi bawah halaman — beri ruang di footer */
 body:has(#fixedFooter) section.contact { padding-bottom: 190px; }
+
+/* ---------- font dasar: SAMA seperti homepage (sans, bukan serif bawaan browser iOS) ---------- */
+body { font-family: var(--sans) !important; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+:root { --pad: 24px; }
+@media (min-width: 480px) { :root { --pad: 32px; } }
+@media (min-width: 768px) { :root { --pad: 56px; } }
+
+/* ---------- header PERSIS homepage: nav 4EVER. + SOUND + MENU (sticky, bukan fixed, biar tidak menutupi konten) ---------- */
+nav.hp-nav { position: sticky; top: 0; left: 0; right: 0; z-index: 50; background: #0f0c1a; color: #fff; isolation: isolate; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(16px + env(safe-area-inset-top)) var(--pad) 16px; }
+nav.hp-nav .brand { font-weight: 800; letter-spacing: -.01em; font-size: 22px; text-transform: uppercase; color: var(--bone); }
+nav.hp-nav .brand span { color: var(--lav); }
+.nav-right { display: flex; align-items: center; gap: 22px; flex: none; }
+@media (max-width: 420px) { .nav-right { gap: 14px; } .sound-btn, .menu-btn { font-size: 11px; letter-spacing: .1em; } }
+.menu-btn { background: none; border: none; cursor: pointer; color: #fff; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.burger { display: flex; flex-direction: column; gap: 5px; width: 26px; }
+.burger i { display: block; height: 2px; background: #fff; }
+.menu-overlay { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: none; flex-direction: column; padding: 96px var(--pad) 40px; overflow-y: auto; }
+.menu-overlay.open { display: flex; }
+.menu-overlay .close-btn { position: absolute; top: calc(20px + env(safe-area-inset-top)); right: var(--pad); background: none; border: none; cursor: pointer; color: var(--bone); font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.menu-overlay a.mlink { font-size: clamp(40px, 9vw, 76px); font-weight: 800; text-transform: uppercase; line-height: 1.02; letter-spacing: -.01em; padding: 6px 0; display: flex; align-items: baseline; gap: 16px; color: var(--bone); }
+.menu-overlay a.mlink small { font-family: var(--mono); font-size: 12px; color: var(--dim); font-weight: 400; letter-spacing: .12em; }
+.menu-overlay a.mlink:hover { color: var(--lav); }
+.menu-overlay .mlinks-foot { margin-top: auto; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 20px; flex-wrap: wrap; }
+.menu-overlay .mlinks-foot a { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }

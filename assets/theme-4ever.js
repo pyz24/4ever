@@ -137,3 +137,17 @@
     try { if (on) start(); else stop(); } catch (e) { label.textContent = 'Sound off'; on = false; btn.classList.remove('on'); }
   });
 })();
+
+// Menu overlay ala homepage (tombol MENU di nav). Guarded: tidak jalan kalau elemen tidak ada.
+(function () {
+  var overlay = document.getElementById('menuOverlay');
+  var btn = document.getElementById('menuBtn');
+  var close = document.getElementById('menuClose');
+  if (!overlay || !btn) return;
+  function openMenu() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function closeMenu() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  btn.addEventListener('click', openMenu);
+  if (close) close.addEventListener('click', closeMenu);
+  overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+})();

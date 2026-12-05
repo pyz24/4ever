@@ -10,8 +10,7 @@
 <style>
   .af-wrap{max-width:760px;margin:0 auto;padding:120px 20px 40px}
   .af-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lav)}
-  .af-wrap h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:12px 0 8px;text-transform:uppercase}
-  .af-wrap h1 span{color:var(--lav)}
+  .af-h1{font-size:clamp(44px,10vw,96px);margin:12px 0 8px}
   .af-lead{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 28px}
   .af-form{background:var(--card);border:1px solid var(--line);padding:20px;display:grid;gap:14px}
   .af-form label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -43,21 +42,32 @@
 </style>
 </head>
 <body id="top">
-<div class="topbar"><div class="topbar-in">
-  <a class="tb-logo" href="https://4ever.ai.id/">4ever<span>.</span></a>
-  <nav>
-    <a href="https://4ever.ai.id/">Beranda</a>
-    <a href="musik.html">Musik</a>
-    <a href="tools.html">Tools</a>
-    <a href="game-hub-afis-dita.html">Game</a>
-    <a href="tv-gratis.html">TV</a>
-  </nav>
-  <button class="sound-btn" id="soundBtn" type="button"><span class="dots">▮▮▮</span> <span id="soundLabel">Sound off</span></button>
-</div></div>
+<nav class="hp-nav">
+  <a class="brand" href="https://4ever.ai.id/">4ever<span>.</span></a>
+  <div class="nav-right">
+    <button class="sound-btn" id="soundBtn" type="button"><span class="dots">▮▮▮</span> <span id="soundLabel">Sound off</span></button>
+    <button class="menu-btn" id="menuBtn" type="button">Menu <span class="burger"><i></i><i></i></span></button>
+  </div>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="close-btn" id="menuClose" type="button">✕ Tutup</button>
+  <a class="mlink" href="musik.html"><small>01</small>Musik</a>
+  <a class="mlink" href="https://4ever.ai.id/#tentang"><small>02</small>Tentang Afis</a>
+  <a class="mlink" href="https://4ever.ai.id/#layanan"><small>03</small>Layanan</a>
+  <a class="mlink" href="https://4ever.ai.id/#dita"><small>04</small>Ibu Dita</a>
+  <a class="mlink" href="#kontak"><small>05</small>Kontak</a>
+  <div class="mlinks-foot">
+    <a href="https://www.tiktok.com/@noorpyz">TikTok ↗</a>
+    <a href="https://www.youtube.com/@noorpyz">YouTube ↗</a>
+    <a href="https://www.instagram.com/noorpyz">Instagram ↗</a>
+    <a href="https://wa.me/6283895952782">WhatsApp ↗</a>
+  </div>
+</div>
 
 <main class="af-wrap">
-  <p class="af-eyebrow">4ever · Auto Follower</p>
-  <h1>Auto Follower<br>Instagram<span>.</span></h1>
+  <p class="lbl">4ever · Auto Follower</p>
+  <h1 class="giant af-h1">Auto Follower<br>Instagram<span class="sq"></span></h1>
   <p class="af-lead">Follower Profile Rambut Ijo. Masukkan username IG kamu, pilih berapa follow yang dimau (maks 10) — akun farm kami yang follow satu-satu.</p>
 
   <form class="af-form" id="afForm">
@@ -106,7 +116,7 @@
   <p class="lead">Kolaborasi, proyek, atau sekadar say hi — frame berikutnya bisa jadi punya kamu.</p>
   <div class="avail">
     <span>Available for —</span>
-    <a class="pill-o" href="https://www.youtube.com/@noorpyz">Riset YouTube</a>
+    <a class="pill-o" id="availPill" href="https://www.youtube.com/@noorpyz"><span id="availTxt">Riset YouTube</span></a>
   </div>
   <a class="mail-big" href="mailto:noorpyz@gmail.com">noorpyz@gmail.com</a>
   <div class="contact-links">
@@ -117,7 +127,7 @@
   <p class="giant halftone foot-mark">Noorpyz</p>
   <p class="contact-tag">Kreator Konten &amp; Web / Human Taste ×<br>AI Speed</p>
   <div class="foot-legal">
-    <p>© 2026 Muhammad Nur Afis Siswanto<br>DIBANGUN DENGAN 💜 · 4EVER.AI.ID<br>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p>
+    <p>© 2026 Muhammad Nur Afis Siswanto<br><span id="builtTime">DIBANGUN DENGAN 💜 · TGL --:--</span><br>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p>
     <p><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><br><br><a class="to-top" href="#top">BACK TO TOP ↑</a></p>
   </div>
 </section>
@@ -201,6 +211,44 @@ document.getElementById('afForm').addEventListener('submit', async function (ev)
     btn.textContent = 'Masuk Antrean →';
   }
 });
+
+
+// Jam "Dibangun dengan" (WIB, HH:MM) — persis homepage
+(function () {
+  var el = document.getElementById('builtTime');
+  if (!el) return;
+  var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+  el.textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
+})();
+
+// Teks pill "Available for" berputar — persis homepage
+(function () {
+  var pill = document.getElementById('availPill');
+  var txt = document.getElementById('availTxt');
+  if (!pill || !txt) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var items = [
+    ['Riset YouTube', 'https://www.youtube.com/@noorpyz'],
+    ['Video AI', 'https://4ever.ai.id/#layanan'],
+    ['Musik Gratis', 'https://4ever.ai.id/#layanan'],
+    ['Tools Gratis', 'https://4ever.ai.id/#layanan'],
+    ['Situs Web', 'https://4ever.ai.id/#layanan'],
+    ['Chat Grup Muse', 'https://4ever.ai.id/#layanan'],
+    ['Auto Follower IG', 'auto-follower.html']
+  ];
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    txt.classList.add('swap');
+    setTimeout(function () {
+      i = (i + 1) % items.length;
+      txt.textContent = items[i][0];
+      pill.setAttribute('href', items[i][1]);
+      txt.classList.remove('swap');
+    }, 350);
+  }, 2400);
+})();
 
 loadQueue();
 setInterval(loadQueue, 30000);
