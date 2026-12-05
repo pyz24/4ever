@@ -20,6 +20,7 @@
     --muted: #9c9ca6;
     --dim: #6e6e78;
     --deep: #1b1440;
+    --card: #17122b;
     --line: rgba(242, 240, 234, .14);
     --mono: ui-monospace, 'Courier New', monospace;
     --sans: system-ui, 'Segoe UI', sans-serif;
@@ -41,7 +42,7 @@
   .mono { font-family: var(--mono); }
   .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-  /* ---------- nav ---------- */
+  /* ---------- nav ala diegogomes.nl ---------- */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     mix-blend-mode: difference; color: #fff;
@@ -49,24 +50,119 @@
     padding: 20px 32px;
   }
   @media (min-width: 768px) { nav { padding: 20px 56px; } }
-  nav .brand { font-weight: 800; letter-spacing: -.01em; font-size: 17px; text-transform: uppercase; }
+  nav .brand { font-weight: 800; letter-spacing: -.01em; font-size: 22px; text-transform: uppercase; }
   nav .brand span { color: var(--lav); }
-  nav .links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  nav .links::-webkit-scrollbar { display: none; }
-  nav .links a { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; color: rgba(255,255,255,.75); white-space: nowrap; }
-  nav .links a:hover { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .sound-btn {
+    background: none; border: none; cursor: pointer; color: #fff;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px; padding: 6px 0;
+  }
+  .sound-btn .dots { letter-spacing: .1em; }
+  .menu-btn {
+    background: none; border: none; cursor: pointer; color: #fff;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px; padding: 6px 0;
+  }
+  .burger { display: flex; flex-direction: column; gap: 5px; width: 26px; }
+  .burger i { display: block; height: 2px; background: #fff; }
 
-  /* ---------- hero ---------- */
-  header { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 112px 0 32px; }
-  .hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-  .hero-top .lbl { max-width: 280px; line-height: 1.7; }
-  .hero-top .lbl b { color: var(--bone); }
-  h1 { font-size: clamp(56px, 11.5vw, 168px); margin-top: 32px; }
-  h1 .lav { color: var(--lav); }
-  .hero-mid { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  /* ---------- menu overlay ---------- */
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: none; flex-direction: column; padding: 96px 32px 40px;
+  }
+  .menu-overlay.open { display: flex; }
+  .menu-overlay .close-btn {
+    position: absolute; top: 20px; right: 32px; background: none; border: none; cursor: pointer;
+    color: var(--bone); font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  @media (min-width: 768px) { .menu-overlay .close-btn { right: 56px; } }
+  .menu-overlay a.mlink {
+    font-size: clamp(40px, 9vw, 76px); font-weight: 800; text-transform: uppercase; line-height: 1.02;
+    letter-spacing: -.01em; padding: 6px 0; display: flex; align-items: baseline; gap: 16px;
+  }
+  .menu-overlay a.mlink small { font-family: var(--mono); font-size: 12px; color: var(--dim); font-weight: 400; letter-spacing: .12em; }
+  .menu-overlay a.mlink:hover { color: var(--lav); }
+  .menu-overlay .mlinks-foot { margin-top: auto; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 20px; flex-wrap: wrap; }
+  .menu-overlay .mlinks-foot a { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- hero ala diegogomes.nl ---------- */
+  header.hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: 84px; }
+  .stage { position: relative; flex: 1; min-height: 520px; }
+  .svc-list {
+    position: absolute; top: 8px; left: 0; z-index: 3; list-style: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  .svc-list li { padding: 7px 0; }
+  .svc-list li b { color: var(--bone); font-weight: 400; }
+  .svc-list .hl { display: inline-block; position: relative; padding: 8px 12px; color: var(--bone); }
+  .svc-list .hl i { position: absolute; width: 11px; height: 11px; border: 0 solid var(--bone); }
+  .svc-list .hl i.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .svc-list .hl i.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .svc-list .hl i.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .svc-list .hl i.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .fig-cards { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .fig {
+    position: absolute; width: 78px; background: var(--card);
+    border: 1px solid rgba(242,240,234,.22); padding: 8px 8px 9px; text-align: center;
+    transform: rotate(var(--r, 0deg)); box-shadow: 0 12px 30px rgba(0,0,0,.5);
+  }
+  .fig .f { display: block; font-family: var(--mono); font-size: 8.5px; color: var(--dim); text-align: left; letter-spacing: .08em; }
+  .fig .ic { display: block; font-size: 21px; font-weight: 800; line-height: 1; margin: 5px 0 3px; }
+  .fig .nm { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .fig-chatgpt { top: 9%; left: 3%; --r: -5deg; }
+  .fig-claude { top: 2%; left: 40%; --r: 3deg; }
+  .fig-capcut { top: 13%; right: 4%; --r: 4deg; }
+  .fig-remotion { top: 36%; left: 0%; --r: -3deg; }
+  .fig-eleven { top: 32%; right: 1%; --r: -4deg; }
+  .fig-muse { top: 56%; left: 7%; --r: 5deg; }
+  @media (max-width: 767px) {
+    .stage { min-height: 500px; }
+    .fig { width: 62px; padding: 6px 6px 7px; }
+    .fig .ic { font-size: 16px; }
+    .fig .nm { font-size: 8px; }
+    .fig-chatgpt { top: 3%; left: 0; }
+    .fig-claude { top: 0; left: 37%; }
+    .fig-capcut { top: 6%; right: 0; }
+    .fig-remotion { top: 29%; left: -2px; }
+    .fig-eleven { top: 31%; right: -2px; }
+    .fig-muse { top: 47%; left: 4%; }
+  }
+
+  .silhouette {
+    position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+    width: min(125vw, 680px); z-index: 1; pointer-events: none; display: block;
+  }
+  .hero-name {
+    position: absolute; left: 0; right: 0; bottom: 3%; z-index: 2;
+    mix-blend-mode: difference; color: var(--bone);
+  }
+  .hero-name .im { font-size: clamp(20px, 4vw, 34px); font-weight: 700; letter-spacing: .06em; }
+  .hero-name h1 { font-size: clamp(58px, 17.5vw, 230px); line-height: .88; margin-top: 2px; }
+  @media (min-width: 768px) { .hero-name { bottom: 2%; } }
+
+  .hero-lower { position: relative; z-index: 4; padding: 28px 0 32px; }
   .tagline { font-size: clamp(17px, 2.2vw, 22px); color: var(--muted); max-width: 560px; }
   .tagline b { color: var(--bone); font-weight: 600; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn-d {
+    flex: 1 1 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 20px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    border: 1px solid var(--bone); background: transparent; color: var(--bone); cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-d:hover { border-color: var(--lav); color: var(--lav); }
+  .btn-d.fill { background: #241d3d; border-color: #241d3d; }
+  .btn-d.fill:hover { background: #2e2450; border-color: var(--lav); color: var(--bone); }
+  .hero-bar { margin-top: 32px; }
+  .hero-bar .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hero-bar .row b { color: var(--bone); font-weight: 400; }
+  .progress { margin-top: 12px; height: 3px; background: rgba(242,240,234,.15); }
+  .progress i { display: block; height: 100%; background: var(--lav); width: 0%; }
+
+  /* ---------- tombol lama (dipakai Dita) ---------- */
   .btn {
     display: inline-flex; align-items: center; gap: 9px;
     padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 15px;
@@ -77,12 +173,6 @@
   .btn.primary { background: var(--lav); border-color: var(--lav); color: #0f0c1a; }
   .btn.primary:hover { background: #c9bcff; }
   .btn.ghost:hover { background: rgba(242,240,234,.08); }
-  .hero-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .hero-foot .clock { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .hero-foot .clock b { color: var(--bone); }
-  .stats { display: flex; gap: 24px; flex-wrap: wrap; }
-  .stats div { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .stats b { display: block; font-size: 20px; color: var(--bone); letter-spacing: 0; }
 
   /* ---------- sections ---------- */
   section { padding: 96px 0; }
@@ -90,6 +180,41 @@
   .sec-head h2 { font-size: clamp(44px, 8.5vw, 124px); }
   .sec-head .lbl { max-width: 300px; line-height: 1.7; text-align: left; }
   @media (min-width: 768px) { .sec-head .lbl { text-align: right; } }
+
+  /* ---------- tentang afis (gaya pyz24.github.io) ---------- */
+  .about-n { padding: 96px 0; border-top: 1px solid var(--line); }
+  .n-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+  .n-bar .nmark { font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
+  .n-bar .ig-btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    border: 1px solid rgba(242,240,234,.4); padding: 12px 20px; color: var(--bone);
+  }
+  .n-bar .ig-btn:hover { border-color: var(--lav); color: var(--lav); }
+  .about-big { font-size: clamp(30px, 6.4vw, 64px); font-weight: 700; line-height: 1.14; letter-spacing: -.01em; max-width: 22ch; }
+  .make-lbl { margin-top: 44px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .make-list { margin-top: 18px; }
+  .make-list div { font-size: clamp(34px, 7vw, 72px); font-weight: 800; text-transform: uppercase; line-height: 1.08; letter-spacing: -.01em; color: var(--dim); }
+  .make-list .hl-make { display: inline-block; color: var(--bone); border: 1px solid var(--lav); padding: 2px 16px; margin-top: 4px; }
+  .about-p { margin-top: 44px; font-size: clamp(17px, 2.4vw, 22px); color: var(--muted); max-width: 62ch; line-height: 1.75; }
+  .about-p .pill { background: var(--bone); color: #0f0c1a; border-radius: 999px; padding: 2px 12px; font-weight: 600; white-space: nowrap; }
+  .photo-card { position: relative; margin-top: 56px; border: 1px solid rgba(183,166,255,.55); }
+  .photo-card img { display: block; width: 100%; max-height: 520px; object-fit: cover; }
+  .photo-tag {
+    position: absolute; top: -24px; right: 16px; background: var(--bg);
+    border: 1px solid rgba(242,240,234,.3); padding: 10px 14px;
+    font-weight: 800; font-size: 15px; line-height: 1.15; text-align: center;
+  }
+  .photo-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 4px 0; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .fokus { margin-top: 44px; font-family: var(--mono); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--lav); }
+  .about-social { margin-top: 40px; border-top: 1px solid var(--line); }
+  .about-social a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 4px; border-bottom: 1px solid var(--line);
+    font-size: clamp(24px, 5vw, 56px); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: -.01em;
+    transition: color .2s ease, padding .25s ease;
+  }
+  .about-social a:hover { color: var(--lav); padding-left: 14px; }
+  .about-social a span { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; font-weight: 400; }
 
   /* service rows — gaya daftar Selected Work */
   .rows { border-top: 1px solid var(--line); counter-reset: row; }
@@ -130,25 +255,29 @@
   .love-days { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #ff8fb8; }
   .dita .ctas { margin-top: 28px; }
 
-  /* ---------- tentang ---------- */
-  .about p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 60ch; margin-top: 28px; }
-  .about p b { color: var(--bone); }
-  .big-links { margin-top: 40px; border-top: 1px solid var(--line); }
-  .big-links a {
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding: 20px 4px; border-bottom: 1px solid var(--line);
-    font-size: clamp(30px, 6.2vw, 86px); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: -.01em;
-    transition: color .2s ease, padding .25s ease;
+  /* ---------- kontak bawah (gaya pyz24.github.io) ---------- */
+  .contact { padding: 96px 0 40px; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(52px, 11vw, 150px); }
+  .contact h2 .lav { color: var(--lav); }
+  .contact .lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 22px); max-width: 56ch; margin-top: 28px; }
+  .avail { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 36px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .avail .pill-o { border: 1px solid rgba(242,240,234,.45); border-radius: 999px; padding: 10px 22px; color: var(--bone); }
+  .avail .pill-o:hover { border-color: var(--lav); color: var(--lav); }
+  .mail-big {
+    display: block; margin-top: 44px; font-size: clamp(28px, 7vw, 92px); font-weight: 800;
+    letter-spacing: -.01em; line-height: 1; word-break: break-all;
   }
-  .big-links a:hover { color: var(--lav); padding-left: 16px; }
-  .big-links a span { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; font-weight: 400; }
-
-  /* ---------- footer ---------- */
-  footer { padding: 40px 0 40px; border-top: 1px solid var(--line); }
-  .foot-mark { font-size: clamp(44px, 10.5vw, 150px); text-align: center; user-select: none; }
-  .foot-legal { margin-top: 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mail-big:hover { color: var(--lav); }
+  .contact-links { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .contact-links a { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); width: fit-content; }
+  .contact-links a:hover { color: var(--lav); }
+  .foot-mark { font-size: clamp(44px, 10.5vw, 150px); text-align: center; user-select: none; margin-top: 72px; }
+  .contact-tag { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 28px; line-height: 2; }
+  .foot-legal { margin-top: 48px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .foot-legal p { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--dim); max-width: 70ch; line-height: 1.8; }
   .foot-legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .to-top { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .to-top:hover { color: var(--lav); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -156,48 +285,106 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav>
-  <a class="brand" href="/4ever/">4ever<span>.</span>ai.id</a>
-  <div class="links">
-    <a href="https://musik.4ever.ai.id">Musik</a>
-    <a href="https://4ever.ai.id/tools.html">Tools</a>
-    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
-    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
-    <a href="https://muse-chat.instayul01.workers.dev">Chat</a>
+  <a class="brand" href="/4ever/">4ever<span>.</span></a>
+  <div class="nav-right">
+    <button class="sound-btn" id="soundBtn" type="button"><span class="dots">▮▮▮</span> <span id="soundLabel">Sound off</span></button>
+    <button class="menu-btn" id="menuBtn" type="button">Menu <span class="burger"><i></i><i></i></span></button>
   </div>
 </nav>
 
-<header class="wrap">
-  <div class="hero-top">
-    <p class="lbl">Rumah digital gratis<br><b>Muhammad Nur Afis Siswanto</b><br>Tegal, Jawa Tengah</p>
-    <p class="lbl">Rebuild 2026 — versi baru,<br>dibangun dari nol</p>
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="close-btn" id="menuClose" type="button">✕ Tutup</button>
+  <a class="mlink" href="https://musik.4ever.ai.id"><small>01</small>Musik</a>
+  <a class="mlink" href="#tentang"><small>02</small>Tentang Afis</a>
+  <a class="mlink" href="#layanan"><small>03</small>Layanan</a>
+  <a class="mlink" href="#dita"><small>04</small>Ibu Dita</a>
+  <a class="mlink" href="#kontak"><small>05</small>Kontak</a>
+  <div class="mlinks-foot">
+    <a href="https://www.tiktok.com/@noorpyz">TikTok ↗</a>
+    <a href="https://www.youtube.com/@noorpyz">YouTube ↗</a>
+    <a href="https://www.instagram.com/noorpyz">Instagram ↗</a>
+    <a href="https://wa.me/6283895952782">WhatsApp ↗</a>
   </div>
+</div>
 
-  <div>
-    <h1 class="giant">4ever<span class="lav">.</span><br>ai<span class="lav">.</span>id<span class="sq"></span></h1>
-    <div class="hero-mid">
-      <p class="tagline">Rumah digital <b>gratis</b> — musik, TV, game &amp; tools <b>tanpa langganan</b>, tanpa akun, tanpa ribet.</p>
-      <div class="ctas">
-        <a class="btn primary" href="https://musik.4ever.ai.id">▶ Dengerin Musik Gratis</a>
-        <a class="btn ghost" href="#layanan">Lihat Semua ↓</a>
-      </div>
+<header class="hero wrap">
+  <div class="stage">
+    <ul class="svc-list">
+      <li>/ <b>Musik Gratis</b></li>
+      <li><span class="hl"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>/ Video AI</span></li>
+      <li>/ <b>Tools Gratis</b></li>
+    </ul>
+
+    <div class="fig-cards" aria-hidden="true">
+      <div class="fig fig-chatgpt"><span class="f">FIG. 01</span><span class="ic">✦</span><span class="nm">ChatGPT</span></div>
+      <div class="fig fig-claude"><span class="f">FIG. 02</span><span class="ic">✳</span><span class="nm">Claude</span></div>
+      <div class="fig fig-capcut"><span class="f">FIG. 03</span><span class="ic">▸</span><span class="nm">CapCut</span></div>
+      <div class="fig fig-remotion"><span class="f">FIG. 04</span><span class="ic">◈</span><span class="nm">Remotion</span></div>
+      <div class="fig fig-eleven"><span class="f">FIG. 05</span><span class="ic">♪</span><span class="nm">ElevenLabs</span></div>
+      <div class="fig fig-muse"><span class="f">FIG. 06</span><span class="ic">✧</span><span class="nm">Muse AI</span></div>
+    </div>
+
+    <svg class="silhouette" viewBox="0 0 600 720" aria-hidden="true">
+      <path fill="#f2f0ea" d="M300,55 C385,55 435,125 435,205 C435,265 420,310 395,340 C430,355 480,385 520,435 C555,480 575,560 578,720 L22,720 C25,560 45,480 80,435 C120,385 170,355 205,340 C180,310 165,265 165,205 C165,125 215,55 300,55 Z"/>
+    </svg>
+
+    <div class="hero-name">
+      <p class="im">I&rsquo;M</p>
+      <h1 class="giant">NOORPYZ</h1>
     </div>
   </div>
 
-  <div class="hero-foot">
-    <p class="clock" id="clock">…</p>
-    <div class="stats">
-      <div><b>5.000+</b>lagu</div>
-      <div><b>17</b>game</div>
-      <div><b>28</b>tools</div>
-      <div><b>Rp 0</b>selamanya</div>
+  <div class="hero-lower">
+    <p class="tagline">Musik, video, dan tools <b>gratis</b> — dibuat dengan <b>selera manusia</b>, secepat AI.</p>
+    <div class="ctas">
+      <a class="btn-d" href="#layanan">Lihat Semua ↓</a>
+      <a class="btn-d fill" href="https://musik.4ever.ai.id">▶ Dengerin Musik</a>
+    </div>
+    <div class="hero-bar">
+      <div class="row"><span id="heroTimer">00:00:00:00</span><span><b>01 / 09</b> — Musik</span></div>
+      <div class="progress"><i id="heroProgress"></i></div>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- TENTANG AFIS -->
+  <section id="tentang" class="wrap about-n">
+    <div class="n-bar">
+      <span class="nmark">N.</span>
+      <a class="ig-btn" href="https://www.instagram.com/noorpyz">IG ↗</a>
+    </div>
+
+    <p class="about-big">Hi, I&rsquo;m Afis. Kreator dari Tegal yang memperlakukan AI sebagai partner kreatif, bukan jalan pintas.</p>
+
+    <p class="make-lbl">I MAKE —</p>
+    <div class="make-list">
+      <div>Konten YouTube</div>
+      <div>Konten AI</div>
+      <div><span class="hl-make">SITUS WEB</span></div>
+    </div>
+
+    <p class="about-p">Dunia belum pernah bergerak <span class="pill">secepat ini.</span> AI bisa membuat hampir apa saja dalam hitungan detik — tapi yang langka justru <span class="pill">bagian manusianya.</span> Itu yang saya bawa ke setiap karya: riset yang serius, eksekusi yang cepat, hasil yang personal. <span class="pill">Dua-duanya bisa.</span></p>
+
+    <figure class="photo-card">
+      <div class="photo-tag">4EVER<br>AI.ID</div>
+      <img src="https://pyz24.github.io/vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN, malam hari" loading="lazy">
+      <figcaption class="photo-cap"><span>AFIS / PORTRAIT — SORE IN, MALAM HARI</span><span>675 × 900</span></figcaption>
+    </figure>
+
+    <p class="fokus">Fokus</p>
+
+    <div class="about-social">
+      <a href="https://www.tiktok.com/@noorpyz">TikTok <span>@noorpyz ↗</span></a>
+      <a href="https://www.youtube.com/@noorpyz">YouTube <span>@noorpyz ↗</span></a>
+      <a href="https://www.instagram.com/noorpyz">Instagram <span>@noorpyz ↗</span></a>
+      <a href="https://wa.me/6283895952782">WhatsApp <span>chat langsung ↗</span></a>
+    </div>
+  </section>
+
   <!-- LAYANAN -->
   <section id="layanan" class="wrap">
     <div class="sec-head">
@@ -248,7 +435,7 @@
   </section>
 
   <!-- DITA -->
-  <section class="wrap dita">
+  <section id="dita" class="wrap dita">
     <h2 class="giant">Buat<br><span class="pink">Ibu Dita</span><span class="sq"></span></h2>
     <p>Bagian spesial buat <b>Dita Permatasari</b> — kata-kata hari ini, kejutan ulang tahun, sampai undangan pernikahan kami.</p>
     <p class="love-days" id="loveDays">…</p>
@@ -257,41 +444,79 @@
       <a class="btn ghost" href="https://4ever.ai.id/ultah-dita-permatasari.html">Kejutan Ultah Dita</a>
     </div>
   </section>
-
-  <!-- TENTANG -->
-  <section class="wrap about">
-    <div class="sec-head">
-      <h2 class="giant">Tentang<br>Afis<span class="sq"></span></h2>
-      <p class="lbl">Kreator digital<br>Tegal, Jawa Tengah</p>
-    </div>
-    <p><b>Muhammad Nur Afis Siswanto</b> — kreator konten &amp; web. Bikin 4ever.ai.id pelan-pelan, satu halaman demi satu halaman, supaya siapa pun bisa mampir dan pulang dengan sesuatu yang menyenangkan. Gratis, tanpa paywall, tanpa akun wajib.</p>
-    <div class="big-links">
-      <a href="https://www.tiktok.com/@noorpyz">TikTok <span>@noorpyz ↗</span></a>
-      <a href="https://www.youtube.com/@noorpyz">YouTube <span>@noorpyz ↗</span></a>
-      <a href="https://www.instagram.com/noorpyz">Instagram <span>@noorpyz ↗</span></a>
-      <a href="https://wa.me/6283895952782">WhatsApp <span>chat langsung ↗</span></a>
-    </div>
-  </section>
 </main>
 
-<footer class="wrap">
-  <p class="giant halftone foot-mark">4ever.ai.id</p>
-  <div class="foot-legal">
-    <p>© 2026 4ever.ai.id — dibuat dengan 💙 di Tegal.<br>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p>
-    <p><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></p>
+<!-- KONTAK -->
+<section id="kontak" class="wrap contact">
+  <h2 class="giant">GILIRAN<br>KAMU<span class="lav">.</span></h2>
+  <p class="lead">Kolaborasi, proyek, atau sekadar say hi — frame berikutnya bisa jadi punya kamu.</p>
+
+  <div class="avail">
+    <span>Available for —</span>
+    <a class="pill-o" href="https://www.youtube.com/@noorpyz">Riset YouTube</a>
   </div>
-</footer>
+
+  <a class="mail-big" href="mailto:noorpyz@gmail.com">noorpyz@gmail.com</a>
+
+  <div class="contact-links">
+    <a href="https://www.instagram.com/noorpyz">IG ↗ @noorpyz</a>
+    <a href="https://github.com/pyz24">GH ↗ pyz24</a>
+    <a href="mailto:noorpyz@gmail.com">@ ↗ Write an email</a>
+  </div>
+
+  <p class="giant halftone foot-mark">Noorpyz</p>
+  <p class="contact-tag">Kreator Konten &amp; Web / Human Taste ×<br>AI Speed</p>
+
+  <div class="foot-legal">
+    <p>© 2026 Muhammad Nur Afis Siswanto<br><span id="builtTime">DIBANGUN DENGAN 💜 · TGL --:--</span><br>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p>
+    <p><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><br><br><a class="to-top" href="#top">BACK TO TOP ↑</a></p>
+  </div>
+</section>
 
 <script>
-// Jam realtime WIB
+// Menu overlay
 (function () {
+  var overlay = document.getElementById('menuOverlay');
+  function openMenu() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function closeMenu() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  document.getElementById('menuBtn').addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+})();
+
+// Sound toggle (label saja, tanpa audio)
+(function () {
+  var on = false;
+  var label = document.getElementById('soundLabel');
+  document.getElementById('soundBtn').addEventListener('click', function () {
+    on = !on;
+    label.textContent = on ? 'Sound on' : 'Sound off';
+  });
+})();
+
+// Timer hero ala timecode + progress bar (siklus 8 detik)
+(function () {
+  var el = document.getElementById('heroTimer');
+  var bar = document.getElementById('heroProgress');
+  var start = Date.now();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
-    var now = new Date();
-    var tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
-    var jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
-    document.getElementById('clock').innerHTML = '<b>' + tgl + '</b> • ' + jam + ' WIB';
+    var ms = Date.now() - start;
+    var f = Math.floor(ms / 41) % 24;             // frame 00–23
+    var s = Math.floor(ms / 1000) % 60;
+    var m = Math.floor(ms / 60000) % 60;
+    var h = Math.floor(ms / 3600000);
+    el.textContent = pad(h) + ':' + pad(m) + ':' + pad(s) + ':' + pad(f);
+    bar.style.width = ((ms % 8000) / 8000 * 100).toFixed(1) + '%';
   }
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 41);
+})();
+
+// Jam "Dibangun dengan" (WIB, HH:MM)
+(function () {
+  var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+  document.getElementById('builtTime').textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
 })();
 
 // Penghitung hari bersama Afis & Dita (sejak 28 Maret 2026)
