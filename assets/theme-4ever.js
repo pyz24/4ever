@@ -151,3 +151,47 @@
   overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 })();
+
+// Jam legal "DIBANGUN DENGAN" (WIB, HH:MM) — live, sama di semua halaman.
+// Guarded: tidak jalan kalau #builtTime tidak ada.
+(function () {
+  var el = document.getElementById('builtTime');
+  if (!el) return;
+  function tick() {
+    var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+    el.textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// Teks pill "Available for" berputar — sama di semua halaman.
+// Guarded: tidak jalan kalau #availPill/#availTxt tidak ada.
+(function () {
+  var pill = document.getElementById('availPill');
+  var txt = document.getElementById('availTxt');
+  if (!pill || !txt) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var items = [
+    ['Riset YouTube', 'https://www.youtube.com/@noorpyz'],
+    ['Video AI', 'https://4ever.ai.id/#layanan'],
+    ['Musik Gratis', 'https://4ever.ai.id/#layanan'],
+    ['Tools Gratis', 'https://4ever.ai.id/#layanan'],
+    ['Situs Web', 'https://4ever.ai.id/#layanan'],
+    ['Chat Grup Muse', 'https://4ever.ai.id/#layanan'],
+    ['Auto Follower IG', 'https://4ever.ai.id/auto-follower.html'],
+    ['Multi Muse', 'https://4ever.ai.id/multi-muse.html']
+  ];
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    txt.classList.add('swap');
+    setTimeout(function () {
+      i = (i + 1) % items.length;
+      txt.textContent = items[i][0];
+      pill.setAttribute('href', items[i][1]);
+      txt.classList.remove('swap');
+    }, 350);
+  }, 2400);
+})();

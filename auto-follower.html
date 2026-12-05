@@ -6,7 +6,7 @@
 <title>Auto Follower Instagram — 4ever.ai.id</title>
 <meta name="description" content="Auto Follower Instagram — Follower Profile Rambut Ijo. Submit username IG kamu, antrean diproses pelan satu-satu oleh akun farm (maks 10 follow per username). Global, tanpa login.">
 <link rel="canonical" href="https://4ever.ai.id/auto-follower.html">
-<link rel="stylesheet" href="assets/theme-4ever.css?v=20261206">
+<link rel="stylesheet" href="assets/theme-4ever.css?v=20261206f">
 <style>
   .af-wrap{max-width:760px;margin:0 auto;padding:120px 20px 40px}
   .af-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lav)}
@@ -132,7 +132,7 @@
   </div>
 </section>
 
-<script src="assets/theme-4ever.js?v=20261206"></script>
+<script src="assets/theme-4ever.js?v=20261206f"></script>
 <script>
 /* Auto Follower — API antrean.
    API_BASE = route Cloudflare yang JALAN: live.netplix.my.id/igq
@@ -213,42 +213,7 @@ document.getElementById('afForm').addEventListener('submit', async function (ev)
 });
 
 
-// Jam "Dibangun dengan" (WIB, HH:MM) — persis homepage
-(function () {
-  var el = document.getElementById('builtTime');
-  if (!el) return;
-  var jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
-  el.textContent = 'DIBANGUN DENGAN 💜 · TGL ' + jam;
-})();
 
-// Teks pill "Available for" berputar — persis homepage
-(function () {
-  var pill = document.getElementById('availPill');
-  var txt = document.getElementById('availTxt');
-  if (!pill || !txt) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  var items = [
-    ['Riset YouTube', 'https://www.youtube.com/@noorpyz'],
-    ['Video AI', 'https://4ever.ai.id/#layanan'],
-    ['Musik Gratis', 'https://4ever.ai.id/#layanan'],
-    ['Tools Gratis', 'https://4ever.ai.id/#layanan'],
-    ['Situs Web', 'https://4ever.ai.id/#layanan'],
-    ['Chat Grup Muse', 'https://4ever.ai.id/#layanan'],
-    ['Auto Follower IG', 'auto-follower.html']
-  ];
-  var i = 0;
-  setInterval(function () {
-    if (document.hidden) return;
-    txt.classList.add('swap');
-    setTimeout(function () {
-      i = (i + 1) % items.length;
-      txt.textContent = items[i][0];
-      pill.setAttribute('href', items[i][1]);
-      txt.classList.remove('swap');
-    }, 350);
-  }, 2400);
-})();
 
 loadQueue();
 setInterval(loadQueue, 30000);
