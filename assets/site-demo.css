@@ -235,7 +235,7 @@ html, body { overflow-x: clip; }
 @media (min-width: 720px) { .ed-figure .ph { max-height: 420px; } }
 .ed-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ed-figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-family: var(--ed-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-mute); }
-.ed-figure figcaption a { color: var(--ed-mute) !important; text-decoration: underline; }
+.ed-figure figcaption a { color: var(--ed-mute) !important; text-decoration: none; }
 /* marquee */
 .ed-live { display: block; margin: clamp(56px, 9vw, 110px) calc(50% - 50vw) 0; border-top: 1px solid var(--ed-ink); border-bottom: 1px solid var(--ed-ink); overflow: hidden; white-space: nowrap; color: var(--ed-ink) !important; text-decoration: none !important; }
 .ed-live .track { display: inline-flex; animation: ed-marquee 26s linear infinite; }

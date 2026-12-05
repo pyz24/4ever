@@ -34,7 +34,7 @@ footer.site-footer {
 }
 footer.site-footer .sf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-bottom: 10px; -webkit-mask-image: none; mask-image: none; padding: 0; }
 footer.site-footer .sf-links a { color: #3c4043; text-decoration: none; font-weight: 600; padding: 4px 0; }
-footer.site-footer .sf-links a:hover { color: var(--fx-red-dk); text-decoration: underline; }
+footer.site-footer .sf-links a:hover { color: var(--fx-red-dk); text-decoration: none; }
 footer.site-footer .sf-copy { margin: 0; }
 footer.site-footer .sf-aff { margin: 6px auto 0; max-width: 520px; font-size: .74rem; color: #6b6f75; }
 footer.site-footer.on-dark { border-top-color: rgba(255,255,255,.12); color: #b8b8b8; }
