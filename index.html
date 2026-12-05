@@ -100,12 +100,14 @@
   }
   .svc-list li { padding: 7px 0; }
   .svc-list li b { color: var(--bone); font-weight: 400; }
-  .svc-list .hl { display: inline-block; position: relative; padding: 8px 12px; color: var(--bone); }
-  .svc-list .hl i { position: absolute; width: 11px; height: 11px; border: 0 solid var(--bone); }
-  .svc-list .hl i.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-  .svc-list .hl i.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-  .svc-list .hl i.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-  .svc-list .hl i.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .svc-list .svc-item { display: inline-block; position: relative; padding: 8px 12px; transition: color .4s ease; }
+  .svc-list .svc-item i { position: absolute; width: 11px; height: 11px; border: 0 solid var(--bone); opacity: 0; transition: opacity .4s ease; }
+  .svc-list .svc-item i.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .svc-list .svc-item i.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .svc-list .svc-item i.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .svc-list .svc-item i.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .svc-list .svc-item.hl { color: var(--bone); }
+  .svc-list .svc-item.hl i { opacity: 1; }
 
   .fig-cards { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
   .fig {
@@ -362,9 +364,9 @@
 <header class="hero wrap">
   <div class="stage">
     <ul class="svc-list">
-      <li>/ <b>Musik Gratis</b></li>
-      <li><span class="hl"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>/ Video AI</span></li>
-      <li>/ <b>Tools Gratis</b></li>
+      <li><span class="svc-item hl"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>/ Musik Gratis</span></li>
+      <li><span class="svc-item"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>/ Video AI</span></li>
+      <li><span class="svc-item"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>/ Tools Gratis</span></li>
     </ul>
 
     <div class="fig-cards" aria-hidden="true">
@@ -391,7 +393,7 @@
       <a class="btn-d fill" href="https://musik.4ever.ai.id">▶ Dengerin Musik</a>
     </div>
     <div class="hero-bar">
-      <div class="row"><span id="heroTimer">00:00:00:00</span><span><b>01 / 09</b> — Musik</span></div>
+      <div class="row"><span id="heroTimer">00:00:00:00</span><span><b id="heroSvcNum">01 / 09</b> — <span id="heroSvcName">Musik</span></span></div>
       <div class="progress"><i id="heroProgress"></i></div>
     </div>
   </div>
@@ -607,6 +609,28 @@
       txt.classList.remove('swap');
     }, 350);
   }, 2400);
+})();
+
+// Daftar layanan header berputar ala diegogomes.nl: kurung pindah tiap layanan + label bar bawah ikut ganti
+(function () {
+  var items = document.querySelectorAll('.svc-list .svc-item');
+  var num = document.getElementById('heroSvcNum');
+  var name = document.getElementById('heroSvcName');
+  if (!items.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var labels = [['01 / 09', 'Musik'], ['02 / 09', 'Video AI'], ['03 / 09', 'Tools Gratis']];
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    items[i].classList.remove('hl');
+    i = (i + 1) % items.length;
+    items[i].classList.add('hl');
+    if (num && name) {
+      num.textContent = labels[i][0];
+      name.textContent = labels[i][1];
+    }
+  }, 2600);
 })();
 
 (function () {
