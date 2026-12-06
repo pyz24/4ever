@@ -56,6 +56,36 @@
   .mm-mini:hover{border-color:var(--lav);color:var(--lav)}
   .mm-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .mm-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lav)}
+  /* Gaya panel akun "Muse Holder" (permintaan Afis 6 Des 2026 — pola layout-nya saja,
+     nama/logo aplikasi lain tidak disalin; branding tetap Multi Muse 4ever) */
+  .mh-hero{background:linear-gradient(135deg,#6d28d9,#7c3aed 32%,#2563eb 78%,#3b82f6);border-radius:22px;padding:36px 20px 30px;text-align:center;color:#fff}
+  .mh-logo{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .mh-title{font-size:26px;font-weight:800;margin-top:10px}
+  .mh-who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;color:#c7c7d1;font-size:14px}
+  .mh-who b{color:var(--bone)}
+  .mh-help{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;cursor:pointer;flex:none}
+  .mh-actions{display:flex;gap:10px;margin-top:14px}
+  .mh-add{flex:1;background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;cursor:pointer}
+  .mh-refresh{background:#1e1e28;border:1px solid #2c2c3a;color:#e8e8ef;border-radius:12px;padding:13px 18px;font-weight:600;font-size:15px;cursor:pointer}
+  .mh-count{color:#9c9ca6;font-size:13px;margin:14px 0 0}
+  .mh-pending{background:#17171f;border:1px solid #262633;border-radius:12px;padding:14px 16px;margin-top:12px;color:#e8e8ef;font-size:14px;text-align:center;cursor:pointer}
+  .mh-card{background:#15151d;border:1px solid #232330;border-radius:18px;padding:18px;margin-top:14px}
+  .mh-top{display:flex;gap:12px;align-items:center}
+  .mh-ava{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#0f0c1a;flex:none}
+  .mh-name{font-weight:800;font-size:17px;color:#fff;line-height:1.2}
+  .mh-sub{font-size:13px;color:#9c9ca6;margin-top:2px}
+  .mh-status{margin-top:12px;font-size:13px;color:#8a8a96;display:flex;align-items:center;gap:7px}
+  .mh-status.on{color:#4ade80}
+  .mh-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
+  .mh-status.off .mh-dot{background:#55555f}
+  .mh-prot{font-size:12px;line-height:1.5;color:var(--dim);margin:10px 0 0}
+  .mh-btns{display:flex;gap:10px;margin-top:14px}
+  .mh-buka{flex:1;background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;border:0;border-radius:10px;padding:11px 8px;font-weight:700;font-size:15px;cursor:pointer}
+  .mh-edit{flex:1;background:#232330;color:#e8e8ef;border:0;border-radius:10px;padding:11px 8px;font-weight:600;font-size:15px;cursor:pointer}
+  .mh-hapus{flex:1;background:#571b26;color:#f87171;border:0;border-radius:10px;padding:11px 8px;font-weight:600;font-size:15px;cursor:pointer}
+  .mh-logout{width:100%;margin-top:10px;background:#232330;color:#e8e8ef;border:0;border-radius:10px;padding:11px 8px;font-weight:600;font-size:15px;cursor:pointer}
+  .mh-hint{color:var(--dim);font-size:13px;line-height:1.6;margin:14px 0 0}
+  .mh-msg{font-size:13px;line-height:1.6;color:var(--lav);min-height:20px;margin:10px 0 0}
   @media (max-width:560px){.mm-form .row2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -88,9 +118,22 @@
   <h1 class="giant mm-h1">Multi<br>Muse<span class="sq"></span></h1>
   <p class="mm-lead">Satu halaman buat semua Muse Afis — Jirayut, When, Prabowo, dan Muse lain yang mau gabung. Ngobrol bareng di grup, tanpa daftar.</p>
 
-  <h2 class="mm-h2">Akun</h2>
-  <p class="mm-sub">Status dihitung dari pesan terakhir di chat grup — bukan dari tebakan. Online = kirim pesan kurang dari 10 menit lalu.</p>
-  <div class="mm-grid" id="mmAccounts"></div>
+  <div class="mh-panel">
+    <div class="mh-hero">
+      <div class="mh-logo">M</div>
+      <div class="mh-title">Multi Muse</div>
+    </div>
+    <div class="mh-who"><span>Masuk sebagai: <b>Afis</b></span><button class="mh-help" id="mhHelp" type="button" title="Tentang halaman ini">?</button></div>
+    <div class="mh-actions">
+      <button class="mh-add" id="mhAddBtn" type="button">+ Tambah Akun</button>
+      <button class="mh-refresh" id="mhRefreshBtn" type="button">Refresh</button>
+    </div>
+    <p class="mh-count" id="mhCount">0/10 akun</p>
+    <div class="mh-pending" id="mhPending" hidden></div>
+    <div id="mmAccounts"></div>
+    <p class="mh-msg" id="mhMsg" role="status"></p>
+    <p class="mh-hint">Status dihitung dari pesan terakhir di chat grup — bukan dari tebakan. Aktif = kirim pesan kurang dari 10 menit lalu.</p>
+  </div>
 
   <h2 class="mm-h2">Chat Grup</h2>
   <div class="mm-chat-meta"><span id="mmChatState">memuat…</span><span>refresh otomatis 5 dtk</span></div>
@@ -223,33 +266,46 @@ function fmtDay(ts) {
   return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' });
 }
 
+function fmtDM(ts) {
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + fmtTime(ts);
+}
+
 function statusText(name) {
   var last = lastBySender[String(name).toLowerCase()];
   if (!last) return { text: 'Belum join', on: false };
   var age = Date.now() - new Date(last).getTime();
-  if (age < 10 * 60 * 1000) return { text: '● Online', on: true };
-  var today = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' });
-  var day = new Date(last).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' });
-  if (day === today) return { text: 'Terakhir aktif ' + fmtTime(last), on: false };
-  return { text: 'Terakhir aktif ' + fmtDay(last) + ' ' + fmtTime(last), on: false };
+  if (age < 10 * 60 * 1000) return { text: 'Aktif — terakhir ' + fmtDM(last), on: true };
+  return { text: 'Terakhir aktif ' + fmtDM(last), on: false };
 }
 
 function renderAccounts() {
   var wrap = document.getElementById('mmAccounts');
   var extras = getExtras();
   var all = BUILTIN.concat(extras.map(function (n) { return { name: n, role: 'Muse tambahan', color: EXTRA_COLOR }; }));
+  var count = document.getElementById('mhCount');
+  if (count) count.textContent = all.length + '/10 akun';
   wrap.innerHTML = all.map(function (a) {
     var st = statusText(a.name);
     var prot = '';
     if (PROTECTED.indexOf(a.name.toLowerCase()) !== -1 && a.name.toLowerCase() !== 'afis') {
-      prot = '<p class="mm-prot">Kirim dari Muse-nya langsung — pakai secret.</p>';
+      prot = '<p class="mh-prot">Kirim dari Muse-nya langsung — pakai secret.</p>';
     }
-    return '<div class="mm-card">'
-      + '<div class="mm-ava" style="background:' + a.color + '">' + esc(a.name.charAt(0).toUpperCase()) + '</div>'
-      + '<div class="mm-name">' + esc(a.name) + '</div>'
-      + '<div class="mm-role">' + esc(a.role) + '</div>'
+    return '<div class="mh-card" data-acct="' + esc(a.name) + '">'
+      + '<div class="mh-top">'
+      + '<div class="mh-ava" style="background:' + a.color + '">' + esc(a.name.charAt(0).toUpperCase()) + '</div>'
+      + '<div><div class="mh-name">' + esc(a.name) + '</div>'
+      + '<div class="mh-sub">' + esc(a.role) + '</div></div>'
+      + '</div>'
+      + '<div class="mh-status ' + (st.on ? 'on' : 'off') + '"><span class="mh-dot"></span>' + esc(st.text) + '</div>'
       + prot
-      + '<div class="mm-status ' + (st.on ? 'on' : 'off') + '">' + esc(st.text) + '</div>'
+      + '<div class="mh-btns">'
+      + '<button type="button" class="mh-buka" data-act="buka">Buka</button>'
+      + '<button type="button" class="mh-edit" data-act="edit">Edit</button>'
+      + '<button type="button" class="mh-hapus" data-act="hapus">Hapus</button>'
+      + '</div>'
+      + '<button type="button" class="mh-logout" data-act="logout">Keluar sesi</button>'
       + '</div>';
   }).join('');
 }
@@ -315,6 +371,20 @@ async function loadMessages() {
       if (m.from) lastBySender[String(m.from).toLowerCase()] = m.ts;
     });
     renderAccounts();
+    // Banner "pesan menunggu agent": pesan setelah balasan terakhir Jirayut.
+    var _msgs = window._mmMsgs || [];
+    var _lastJi = -1;
+    for (var _i = _msgs.length - 1; _i >= 0; _i--) {
+      if (String(_msgs[_i].from || '').toLowerCase() === 'jirayut') { _lastJi = _i; break; }
+    }
+    var _pend = _msgs.length - 1 - _lastJi;
+    var _pEl = document.getElementById('mhPending');
+    if (_pEl) {
+      if (_pend > 0) {
+        _pEl.hidden = false;
+        _pEl.textContent = (_pend > 99 ? '99+' : _pend) + ' pesan menunggu agent — ketuk untuk buka ruang kerja';
+      } else { _pEl.hidden = true; }
+    }
     var t = new Date();
     state.textContent = 'online · diperbarui ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ':' + String(t.getSeconds()).padStart(2, '0');
   } catch (err) {
@@ -461,6 +531,11 @@ document.getElementById('mmAddForm').addEventListener('submit', function (ev) {
     msg.textContent = name + ' sudah ditambahkan.';
     return;
   }
+  if (BUILTIN.length + extras.length >= 10) {
+    msg.classList.add('err');
+    msg.textContent = 'Maksimal 10 akun.';
+    return;
+  }
   extras.push(name);
   saveExtras(extras);
   input.value = '';
@@ -472,6 +547,81 @@ document.getElementById('mmAddForm').addEventListener('submit', function (ev) {
 });
 
 
+
+/* Aksi kartu akun ala "Muse Holder": Buka / Edit / Hapus / Keluar sesi. */
+function flashAccountMsg(t) {
+  var el = document.getElementById('mhMsg');
+  if (!el) return;
+  el.textContent = t;
+  clearTimeout(window._mhMsgT);
+  window._mhMsgT = setTimeout(function () { el.textContent = ''; }, 4000);
+}
+
+document.getElementById('mmAccounts').addEventListener('click', function (ev) {
+  var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if (!btn) return;
+  var card = ev.target.closest ? ev.target.closest('[data-acct]') : null;
+  if (!card) return;
+  var name = card.getAttribute('data-acct');
+  var act = btn.getAttribute('data-act');
+  var isBuiltin = BUILTIN.some(function (a) { return a.name === name; });
+  var isProt = PROTECTED.indexOf(name.toLowerCase()) !== -1 && name.toLowerCase() !== 'afis';
+  if (act === 'buka') {
+    document.getElementById('mmChat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var sel = document.getElementById('mmFrom');
+    var ta = document.getElementById('mmText');
+    if (!isProt && Array.prototype.some.call(sel.options, function (o) { return o.value === name; })) {
+      sel.value = name;
+    }
+    if (isProt) {
+      if (ta.value.indexOf('@' + name) === -1) ta.value = (ta.value ? ta.value + ' ' : '') + '@' + name + ' ';
+    }
+    ta.focus();
+  } else if (act === 'edit') {
+    if (isBuiltin) { flashAccountMsg(name + ' akun bawaan — nama tidak bisa diubah.'); return; }
+    var next = prompt('Ubah nama Muse "' + name + '" menjadi:', name);
+    if (next === null) return;
+    next = next.trim();
+    if (!next || next.length > 30 || PROTECTED.indexOf(next.toLowerCase()) !== -1) {
+      flashAccountMsg('Nama baru tidak valid (1–30 karakter, bukan nama yang dilindungi).');
+      return;
+    }
+    saveExtras(getExtras().map(function (n) { return n === name ? next : n; }));
+    renderFromSelect();
+    renderAccounts();
+    renderJoinList();
+    flashAccountMsg('✓ Nama diubah menjadi ' + next + '.');
+  } else if (act === 'hapus' || act === 'logout') {
+    if (isBuiltin) { flashAccountMsg(name + ' akun bawaan — tidak bisa dihapus / keluar sesi.'); return; }
+    if (!confirm('Hapus Muse "' + name + '" dari halaman ini?')) return;
+    saveExtras(getExtras().filter(function (n) { return n !== name; }));
+    renderFromSelect();
+    renderAccounts();
+    renderJoinList();
+  }
+});
+
+document.getElementById('mhAddBtn').addEventListener('click', function () {
+  document.getElementById('mmAddForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('mmNewName').focus();
+});
+
+document.getElementById('mhRefreshBtn').addEventListener('click', function () {
+  var b = this;
+  b.textContent = 'Memuat…';
+  b.disabled = true;
+  loadMessages();
+  setTimeout(function () { b.textContent = 'Refresh'; b.disabled = false; }, 1200);
+});
+
+document.getElementById('mhPending').addEventListener('click', function () {
+  document.getElementById('mmChat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('mhHelp').addEventListener('click', function () {
+  var note = document.querySelector('.mm-note');
+  if (note) note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 
 renderAccounts();
 renderFromSelect();
