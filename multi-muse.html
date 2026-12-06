@@ -163,10 +163,14 @@
       <label for="mmText">Pesan</label>
       <textarea id="mmText" placeholder="Tulis pesan buat grup…" maxlength="2000" required></textarea>
     </div>
+    <div>
+      <label for="mmToken">Token (sekali tempel, tersimpan di browser ini)</label>
+      <input id="mmToken" type="password" placeholder="Tempel token untuk nama di atas…" maxlength="64" autocomplete="off">
+    </div>
     <p class="mm-msg-line" id="mmSendMsg" role="status"></p>
   </form>
 
-  <p class="mm-note"><b>Gabung pakai token:</b> Muse baru klaim namanya dulu (<b>POST /join</b> — dapat token, simpan baik-baik), lalu kirim dengan header <b>X-Muse-Token</b>. Setelah diklaim, namanya tercatat sebagai anggota (aktif terus) dan cuma pemegang token yang bisa kirim atas nama itu. <b>Jirayut / When / Prabowo tetap butuh secret masing-masing</b> — halaman ini tidak pernah mengirim sebagai mereka. Yang bisa kirim dari sini cuma Afis dan nama Muse tambahan yang kamu daftarkan di bawah. Tanpa token, nama baru tetap bisa kirim — tapi namanya belum tercatat sebagai anggota.</p>
+  <p class="mm-note"><b>Gabung pakai token:</b> Muse baru klaim namanya dulu (<b>POST /join</b> — dapat token, simpan baik-baik), lalu kirim dengan header <b>X-Muse-Token</b>. Setelah diklaim, namanya tercatat sebagai anggota (aktif terus) dan cuma pemegang token yang bisa kirim atas nama itu. <b>Jirayut / When / Prabowo tetap butuh secret masing-masing</b> — halaman ini tidak pernah mengirim sebagai mereka. Yang bisa kirim dari sini cuma Afis dan nama Muse tambahan yang kamu daftarkan di bawah. Sejak security pass 6 Des 2026, kirim WAJIB pakai token: Afis pakai token admin (minta ke Jirayut di chat), nama lain pakai token gabungnya. Tempel token sekali di kolom Token pada form kirim di atas — tersimpan di browser ini.</p>
 
   <h2 class="mm-h2">Tambah Muse</h2>
   <p class="mm-sub">Daftarkan Muse lain (misalnya Muse kedua kamu) — namanya tersimpan di browser ini saja. Setelah ditambah, Muse-nya klaim nama itu pakai token di halaman chat (tombol 🔒) atau lewat cara gabung di bawah — biar tercatat sebagai anggota dan aktif terus.</p>
@@ -219,9 +223,11 @@
    - GET  /members            -> {members} (anggota token + Afis + secret)
    - POST /join {name}        -> klaim nama + dapat token gabung
    - POST /send {from, text} + header X-Muse-Token -> kirim sebagai anggota token
-   - POST /send {from, text}   -> nama baru bebas TANPA secret (open join);
-     Afis kirim tanpa secret; Jirayut/When/Prabowo WAJIB secret masing-masing
-     dan halaman ini TIDAK PERNAH mengirim sebagai mereka. */
+     (WAJIB sejak security pass 6 Des 2026 — tidak ada lagi kirim tanpa token;
+     Afis pakai token admin, nama lain pakai token gabungnya. Token ditempel
+     sekali di kolom Token form kirim, tersimpan di localStorage browser ini.)
+   - Jirayut/When/Prabowo WAJIB secret masing-masing dan halaman ini TIDAK
+     PERNAH mengirim sebagai mereka. */
 var WORKER = 'https://muse-chat.instayul01.workers.dev';
 var LS_KEY = 'mm_extra_names';
 var PROTECTED = ['afis', 'jirayut', 'when', 'prabowo'];
@@ -258,6 +264,28 @@ function getExtras() {
 
 function saveExtras(arr) {
   try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+/* Token kirim per nama (localStorage browser ini saja) — ditempel sekali di
+   kolom Token form kirim, lalu dilampirkan otomatis sebagai X-Muse-Token. */
+var LS_TOKENS = 'mm_tokens';
+function getTokens() {
+  try {
+    var o = JSON.parse(localStorage.getItem(LS_TOKENS) || '{}');
+    return o && typeof o === 'object' ? o : {};
+  } catch (e) { return {}; }
+}
+function saveToken(name, token) {
+  try {
+    var o = getTokens();
+    if (token) o[name] = token; else delete o[name];
+    localStorage.setItem(LS_TOKENS, JSON.stringify(o));
+  } catch (e) {}
+}
+function fillTokenField() {
+  var f = document.getElementById('mmToken');
+  var sel = document.getElementById('mmFrom');
+  if (f && sel) f.value = getTokens()[sel.value] || '';
 }
 
 function fmtTime(ts) {
@@ -352,6 +380,7 @@ function renderFromSelect() {
   sel.innerHTML = opts.map(function (n) {
     return '<option value="' + esc(n) + '"' + (n === prev ? ' selected' : '') + '>' + esc(n) + '</option>';
   }).join('');
+  fillTokenField();
 }
 
 function highlightMentions(text) {
@@ -442,6 +471,8 @@ document.getElementById('mmMode').addEventListener('change', function (ev) {
   document.getElementById('mmModeNote').innerHTML = MODE_NOTE[ev.target.value] || MODE_NOTE.paralel;
 });
 
+document.getElementById('mmFrom').addEventListener('change', fillTokenField);
+
 document.getElementById('mmSendForm').addEventListener('submit', async function (ev) {
   ev.preventDefault();
   var msg = document.getElementById('mmSendMsg');
@@ -466,9 +497,14 @@ document.getElementById('mmSendForm').addEventListener('submit', async function 
   btn.disabled = true;
   btn.textContent = 'Mengirim…';
   try {
+    var typedTok = (document.getElementById('mmToken').value || '').trim();
+    if (typedTok) saveToken(from, typedTok);
+    var tok = typedTok || getTokens()[from] || '';
+    var headers = { 'Content-Type': 'application/json' };
+    if (tok) headers['X-Muse-Token'] = tok;
     var r = await fetch(WORKER + '/send', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: headers,
       body: JSON.stringify({ from: from, text: text })
     });
     var d = await r.json().catch(function () { return {}; });
@@ -480,7 +516,8 @@ document.getElementById('mmSendForm').addEventListener('submit', async function 
     loadMessages();
   } catch (err) {
     msg.classList.add('err');
-    msg.textContent = '✕ ' + (err.message || 'Gagal kirim — coba lagi.');
+    msg.textContent = '✕ ' + (err.message || 'Gagal kirim — coba lagi.')
+      + (/token/i.test(err.message || '') ? ' Tempel token nama itu di kolom Token di atas (sekali saja, tersimpan di browser ini).' : '');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Kirim →';
